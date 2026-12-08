@@ -1,6 +1,6 @@
 # Crucible
 
-**Framework de avaliação para chatbots com RAG (Retrieval-Augmented Generation).**
+**Ferramenta de avaliação para chatbots com RAG (Retrieval-Augmented Generation).**
 
 Crucible executa um conjunto de casos de teste contra a API de um chatbot, avalia cada resposta e informa — de forma reproduzível — se uma mudança no sistema melhorou ou degradou a qualidade.
 
