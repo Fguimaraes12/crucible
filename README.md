@@ -1,4 +1,4 @@
-# 🔥 Crucible
+# Crucible
 
 **Avaliação de chatbots com RAG: descubra se o seu bot acerta, alucina ou piorou, antes que o usuário descubra.**
 
