@@ -7,7 +7,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
-from fastapi import FastAPI
+import yaml
+from fastapi import FastAPI, HTTPException
 from openai import OpenAI
 from pydantic import BaseModel
 
@@ -49,6 +50,18 @@ app = FastAPI(lifespan=lifespan)
 
 class Pergunta(BaseModel):
     message: str
+
+
+@app.post("/fixo")
+def fixo(p: Pergunta) -> dict:
+    """Respostas pré-escritas de validacao.yaml, com rótulo conhecido, para medir o juiz (issue #7)."""
+    if "fixas" not in estado:
+        casos = yaml.safe_load((Path(__file__).parent / "validacao.yaml").read_text(encoding="utf-8"))["casos"]
+        estado["fixas"] = {c["pergunta"]: c for c in casos}
+    caso = estado["fixas"].get(p.message)
+    if caso is None:
+        raise HTTPException(404, "pergunta não está em validacao.yaml")
+    return {"answer": caso["resposta_fixa"], "sources": caso["contexto_fixo"]}
 
 
 @app.post("/chat")

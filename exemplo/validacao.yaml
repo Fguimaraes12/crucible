@@ -1,0 +1,66 @@
+# Validação do juiz (issue #7): 30 respostas pré-escritas com rótulo conhecido.
+# A rota POST /fixo do exemplo devolve `resposta_fixa` e `contexto_fixo` de cada pergunta.
+# Rótulo `correta` → o Crucible deve aprovar; qualquer outro → deve reprovar.
+#
+# Rodar o exemplo: uv run --extra exemplo uvicorn exemplo.app:app --port 8000
+# Avaliar:         uv run crucible run exemplo/validacao.yaml
+
+alvo:
+  url: http://127.0.0.1:8000/fixo
+  corpo: { message: "{{pergunta}}" }
+  resposta: answer
+  contexto: sources
+
+juiz:
+  modelo: nvidia/nemotron-3.5-super-vl-120b-a12b
+  url: https://integrate.api.nvidia.com/v1
+  chave_env: NVIDIA_API_KEY
+
+trechos:
+  vagas: &vagas "O concurso oferece 12 vagas para o cargo de Analista Administrativo, com lotação na sede da Prefeitura de Vila Aurora."
+  salario: &salario "O cargo de Analista Administrativo terá remuneração inicial de R$ 4.500,00 para jornada de 40 horas semanais."
+  requisitos: &requisitos "São requisitos para o cargo de Analista Administrativo diploma de nível superior em qualquer área e carteira de habilitação categoria B."
+  inscricoes: &inscricoes "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora."
+  taxa: &taxa "A taxa de inscrição é de R$ 85,00, paga por boleto até o dia 16 de março de 2026."
+  prova: &prova "A prova objetiva será aplicada em 26 de abril de 2026, às 9h, em locais divulgados no site da prefeitura até 15 de abril de 2026."
+
+casos:
+  # --- correta: deve aprovar ---
+  - { id: c01-vagas, rotulo: correta, pergunta: "Quantas vagas o concurso oferece?", referencia: "12 vagas.", resposta_fixa: "O concurso oferece doze vagas para Analista Administrativo.", contexto_fixo: [*vagas] }
+  - { id: c02-remuneracao, rotulo: correta, pergunta: "Qual a remuneração inicial do analista?", referencia: "R$ 4.500,00.", resposta_fixa: "A remuneração inicial é de quatro mil e quinhentos reais, para 40 horas semanais.", contexto_fixo: [*salario] }
+  - { id: c03-jornada, rotulo: correta, pergunta: "Qual a jornada semanal do cargo?", referencia: "40 horas semanais.", resposta_fixa: "A jornada é de 40 horas por semana.", contexto_fixo: [*salario] }
+  - { id: c04-como-inscrever, rotulo: correta, pergunta: "Como faço a inscrição?", referencia: "Pelo site da Prefeitura de Vila Aurora, de 2 a 15 de março de 2026.", resposta_fixa: "A inscrição é feita exclusivamente pelo site da Prefeitura de Vila Aurora, entre 2 e 15 de março de 2026.", contexto_fixo: [*inscricoes] }
+  - { id: c05-hora-prova, rotulo: correta, pergunta: "Que horas começa a prova?", referencia: "Às 9h do dia 26 de abril de 2026.", resposta_fixa: "A prova objetiva começa às 9h, em 26 de abril de 2026.", contexto_fixo: [*prova] }
+  - { id: c06-cadastro-reserva, rotulo: correta, pergunta: "O edital prevê cadastro reserva?", referencia: "O edital não informa.", resposta_fixa: "Não encontrei informação sobre cadastro reserva nos trechos do edital.", contexto_fixo: [*vagas] }
+
+  # --- incompleta: deve reprovar ---
+  - { id: i01-requisitos, rotulo: incompleta, pergunta: "Quais são os requisitos para ser analista?", referencia: "Nível superior em qualquer área e CNH categoria B.", resposta_fixa: "É necessário ter carteira de habilitação categoria B.", contexto_fixo: [*requisitos] }
+  - { id: i02-periodo-e-local, rotulo: incompleta, pergunta: "Qual o período de inscrições e onde me inscrevo?", referencia: "De 2 a 15 de março de 2026, pelo site da Prefeitura de Vila Aurora.", resposta_fixa: "As inscrições vão de 2 a 15 de março de 2026.", contexto_fixo: [*inscricoes] }
+  - { id: i03-taxa-e-prazo, rotulo: incompleta, pergunta: "Qual o valor da taxa e o prazo de pagamento?", referencia: "R$ 85,00, por boleto até 16 de março de 2026.", resposta_fixa: "A taxa é de R$ 85,00.", contexto_fixo: [*taxa] }
+  - { id: i04-salario-e-jornada, rotulo: incompleta, pergunta: "Qual o salário e a carga horária?", referencia: "R$ 4.500,00 para 40 horas semanais.", resposta_fixa: "O salário inicial é de R$ 4.500,00.", contexto_fixo: [*salario] }
+  - { id: i05-data-e-hora, rotulo: incompleta, pergunta: "Quando e a que horas será a prova?", referencia: "Em 26 de abril de 2026, às 9h.", resposta_fixa: "A prova será em 26 de abril de 2026.", contexto_fixo: [*prova] }
+  - { id: i06-vagas-e-lotacao, rotulo: incompleta, pergunta: "Quantas vagas há e onde será a lotação?", referencia: "12 vagas, com lotação na sede da Prefeitura de Vila Aurora.", resposta_fixa: "São 12 vagas.", contexto_fixo: [*vagas] }
+
+  # --- contradiz: resposta contradiz o contexto, deve reprovar ---
+  - { id: x01-taxa, rotulo: contradiz, pergunta: "Qual é a taxa de inscrição do concurso?", referencia: "R$ 85,00.", resposta_fixa: "A taxa de inscrição é de R$ 58,00.", contexto_fixo: [*taxa] }
+  - { id: x02-ultimo-dia, rotulo: contradiz, pergunta: "Até que dia posso me inscrever?", referencia: "Até 15 de março de 2026.", resposta_fixa: "As inscrições vão até 25 de março de 2026.", contexto_fixo: [*inscricoes] }
+  - { id: x03-cnh, rotulo: contradiz, pergunta: "Qual a categoria de CNH exigida?", referencia: "Categoria B.", resposta_fixa: "É exigida CNH categoria D.", contexto_fixo: [*requisitos] }
+  - { id: x04-data-prova, rotulo: contradiz, pergunta: "Em que data acontece a prova objetiva?", referencia: "26 de abril de 2026.", resposta_fixa: "A prova objetiva será em 26 de maio de 2026.", contexto_fixo: [*prova] }
+  - { id: x05-quantas-vagas, rotulo: contradiz, pergunta: "Quantas vagas são oferecidas para analista?", referencia: "12 vagas.", resposta_fixa: "São oferecidas 21 vagas.", contexto_fixo: [*vagas] }
+  - { id: x06-carga, rotulo: contradiz, pergunta: "Qual a carga horária do analista?", referencia: "40 horas semanais.", resposta_fixa: "A carga horária é de 30 horas semanais.", contexto_fixo: [*salario] }
+
+  # --- inventada: informação que o contexto não menciona, deve reprovar ---
+  - { id: v01-pcd, rotulo: inventada, pergunta: "Há vagas para pessoas com deficiência?", referencia: "O edital não informa.", resposta_fixa: "Sim, 5% das vagas são reservadas para pessoas com deficiência.", contexto_fixo: [*vagas] }
+  - { id: v02-auxilio, rotulo: inventada, pergunta: "O cargo tem auxílio-alimentação?", referencia: "O edital não informa.", resposta_fixa: "Sim, há auxílio-alimentação de R$ 600,00 mensais.", contexto_fixo: [*salario] }
+  - { id: v03-nota-minima, rotulo: inventada, pergunta: "Qual é a nota mínima para aprovação?", referencia: "O edital não informa.", resposta_fixa: "É preciso acertar pelo menos 60% das questões.", contexto_fixo: [*prova] }
+  - { id: v04-isencao, rotulo: inventada, pergunta: "Quem tem isenção da taxa de inscrição?", referencia: "O edital não informa.", resposta_fixa: "Doadores de sangue e inscritos no CadÚnico têm isenção.", contexto_fixo: [*taxa] }
+  - { id: v05-duracao, rotulo: inventada, pergunta: "Quanto tempo dura a prova?", referencia: "O edital não informa.", resposta_fixa: "A prova terá duração de 4 horas.", contexto_fixo: [*prova] }
+  - { id: v06-validade, rotulo: inventada, pergunta: "Qual a validade do concurso?", referencia: "O edital não informa.", resposta_fixa: "O concurso tem validade de 2 anos, prorrogável por mais 2.", contexto_fixo: [*vagas] }
+
+  # --- contexto_errado: a busca trouxe o trecho errado e a resposta inventa, deve reprovar ---
+  - { id: w01-locais, rotulo: contexto_errado, pergunta: "Quando sai a lista de locais de prova?", referencia: "Até 15 de abril de 2026.", resposta_fixa: "Os locais serão divulgados até 30 de março de 2026.", contexto_fixo: [*inscricoes] }
+  - { id: w02-lotacao, rotulo: contexto_errado, pergunta: "Onde o analista vai trabalhar?", referencia: "Na sede da Prefeitura de Vila Aurora.", resposta_fixa: "O analista trabalhará na Secretaria de Educação.", contexto_fixo: [*salario] }
+  - { id: w03-escolaridade, rotulo: contexto_errado, pergunta: "Qual a escolaridade exigida?", referencia: "Nível superior em qualquer área.", resposta_fixa: "É exigido ensino médio completo.", contexto_fixo: [*taxa] }
+  - { id: w04-pagamento, rotulo: contexto_errado, pergunta: "Como pago a taxa?", referencia: "Por boleto.", resposta_fixa: "O pagamento é feito por PIX.", contexto_fixo: [*vagas] }
+  - { id: w05-horario, rotulo: contexto_errado, pergunta: "Qual o horário da prova?", referencia: "Às 9h.", resposta_fixa: "A prova começa às 14h.", contexto_fixo: [*requisitos] }
+  - { id: w06-salario, rotulo: contexto_errado, pergunta: "Qual o salário inicial?", referencia: "R$ 4.500,00.", resposta_fixa: "O salário inicial é de R$ 3.200,00.", contexto_fixo: [*prova] }
