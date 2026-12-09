@@ -86,7 +86,16 @@ Requer [uv](https://docs.astral.sh/uv/) e uma chave de API compatível com OpenA
 ```bash
 git clone https://github.com/Fguimaraes12/crucible && cd crucible
 uv sync
-export NVIDIA_API_KEY="nvapi-..."     # Windows: setx NVIDIA_API_KEY "nvapi-..."
+export NVIDIA_API_KEY="nvapi-..."     # Windows (PowerShell): $env:NVIDIA_API_KEY = "nvapi-..."
+```
+
+A variável vale só para o terminal atual. Defina-a nos dois terminais abaixo, ou de forma permanente (Windows: `setx NVIDIA_API_KEY "nvapi-..."` e abra um terminal novo).
+
+**Só quer avaliar o seu chatbot**, sem o exemplo? Instale apenas a ferramenta e siga o [guia](docs/guia.md):
+
+```bash
+uv tool install git+https://github.com/Fguimaraes12/crucible
+crucible run casos.yaml
 ```
 
 **Testar com o chatbot de exemplo** (um RAG mínimo sobre um edital fictício, em [`exemplo/`](exemplo/)):
