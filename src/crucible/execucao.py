@@ -1,0 +1,71 @@
+"""Execução dos casos contra o alvo e persistência do resultado."""
+import hashlib
+from datetime import datetime
+from pathlib import Path
+from typing import Callable, Literal
+
+from pydantic import BaseModel
+
+from crucible import __version__
+from crucible.alvo import ErroAlvo, RespostaAlvo
+from crucible.config import Config
+from crucible.metricas import verificar_contem
+
+Estado = Literal["aprovado", "reprovado", "erro_app", "erro_juiz"]
+
+
+class ResultadoCaso(BaseModel):
+    id: str
+    pergunta: str
+    rotulo: str | None
+    estado: Estado
+    erro: str | None
+    resposta: str | None
+    contexto: list[str] | None
+    contem_faltando: list[str]
+    segundos_app: float | None
+
+
+class Execucao(BaseModel):
+    versao: str
+    data: str
+    hash_casos: str
+    modelo_juiz: str
+    casos: list[ResultadoCaso]
+
+
+def hash_arquivo(caminho: Path) -> str:
+    return hashlib.sha256(Path(caminho).read_bytes()).hexdigest()[:12]
+
+
+def executar(cfg: Config, chamar: Callable[[str], RespostaAlvo], hash_casos: str, juiz=None) -> Execucao:
+    resultados = []
+    for caso in cfg.casos:
+        base = dict(id=caso.id, pergunta=caso.pergunta, rotulo=caso.rotulo)
+        try:
+            r = chamar(caso.pergunta)
+        except ErroAlvo as e:
+            resultados.append(ResultadoCaso(**base, estado="erro_app", erro=str(e), resposta=None,
+                                            contexto=None, contem_faltando=[], segundos_app=None))
+            continue
+        faltando = verificar_contem(r.texto, caso.contem)
+        resultados.append(ResultadoCaso(
+            **base, estado="reprovado" if faltando else "aprovado", erro=None, resposta=r.texto,
+            contexto=r.contexto, contem_faltando=faltando, segundos_app=round(r.segundos, 2)))
+    return Execucao(versao=__version__, data=datetime.now().isoformat(timespec="seconds"),
+                    hash_casos=hash_casos, modelo_juiz=cfg.juiz.modelo, casos=resultados)
+
+
+def salvar(ex: Execucao, pasta: Path) -> Path:
+    pasta = Path(pasta)
+    pasta.mkdir(parents=True, exist_ok=True)
+    nome = ex.data.replace(":", "-")  # ":" é inválido em nomes de arquivo no Windows
+    caminho, n = pasta / f"{nome}.json", 1
+    while caminho.exists():  # duas execuções no mesmo segundo não se sobrescrevem
+        caminho, n = pasta / f"{nome}-{n}.json", n + 1
+    caminho.write_text(ex.model_dump_json(indent=2), encoding="utf-8")
+    return caminho
+
+
+def carregar_execucao(caminho: Path) -> Execucao:
+    return Execucao.model_validate_json(Path(caminho).read_text(encoding="utf-8"))

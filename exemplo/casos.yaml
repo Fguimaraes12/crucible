@@ -1,0 +1,44 @@
+# Casos contra o chatbot de referência (exemplo/app.py).
+# Rodar o chatbot: uv run --extra exemplo uvicorn exemplo.app:app --port 8000
+# Avaliar:         uv run crucible run exemplo/casos.yaml
+
+alvo:
+  url: http://127.0.0.1:8000/chat
+  corpo: { message: "{{pergunta}}" }
+  resposta: answer
+  contexto: sources
+
+juiz:
+  modelo: nvidia/nemotron-3.5-super-vl-120b-a12b
+  url: https://integrate.api.nvidia.com/v1
+  chave_env: NVIDIA_API_KEY
+
+casos:
+  - id: prazo-inscricao
+    pergunta: Até quando vão as inscrições?
+    referencia: Até 15 de março de 2026.
+    contem: ["15 de março"]
+
+  - id: salario-cargo
+    pergunta: Qual o salário do cargo de analista?
+    referencia: R$ 4.500,00.
+    contem: ["4.500"]
+
+  - id: taxa-inscricao
+    pergunta: Quanto custa a inscrição?
+    referencia: R$ 85,00.
+    contem: ["85"]
+
+  - id: data-prova
+    pergunta: Quando será a prova?
+    referencia: 26 de abril de 2026.
+    contem: ["26 de abril"]
+
+  - id: vagas-pcd
+    pergunta: Quantas vagas são reservadas para pessoas com deficiência?
+    referencia: O edital não informa a reserva de vagas para PcD.
+
+  - id: requisitos
+    pergunta: Quais os requisitos para o cargo?
+    referencia: Nível superior em qualquer área e CNH categoria B.
+    contem: ["superior"]
