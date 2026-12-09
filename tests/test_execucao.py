@@ -111,6 +111,27 @@ def test_tokens_do_juiz_por_caso(cfg_um_caso, chamar_ok, juiz_tudo_ok):
     assert executar(cfg_um_caso, chamar_ok, "abc", juiz_tudo_ok).casos[0].tokens_juiz == 14
 
 
+def test_excecao_inesperada_do_juiz_vira_erro_juiz(cfg_dois_casos, chamar_ok):
+    ex = executar(cfg_dois_casos, chamar_ok, "abc", JuizFalso(erro=TypeError("choices é None")))
+    assert [c.estado for c in ex.casos] == ["erro_juiz", "erro_juiz"]
+    assert "TypeError" in ex.casos[0].erro
+
+
+def test_excecao_inesperada_do_app_vira_erro_app(cfg_dois_casos):
+    def chamar(p):
+        raise ValueError("resposta estranha")
+    assert executar(cfg_dois_casos, chamar, "abc").casos[0].erro == "ValueError: resposta estranha"
+
+
+def test_ctrl_c_preserva_casos_concluidos(cfg_dois_casos):
+    def chamar(p):
+        if p == "p2":
+            raise KeyboardInterrupt
+        return RespostaAlvo("tem 4.500", None, 0.1)
+    ex = executar(cfg_dois_casos, chamar, "abc")
+    assert ex.interrompida and [c.id for c in ex.casos] == ["c1"]
+
+
 def test_salvar_e_carregar_sem_dois_pontos(tmp_path, execucao_exemplo):
     caminho = salvar(execucao_exemplo, tmp_path)
     assert ":" not in caminho.name

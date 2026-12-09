@@ -37,6 +37,7 @@ class Execucao(BaseModel):
     hash_casos: str
     modelo_juiz: str
     casos: list[ResultadoCaso]
+    interrompida: bool = False  # Ctrl+C: casos concluídos até ali foram preservados
 
 
 def hash_arquivo(caminho: Path) -> str:
@@ -44,35 +45,42 @@ def hash_arquivo(caminho: Path) -> str:
 
 
 def executar(cfg: Config, chamar: Callable[[str], RespostaAlvo], hash_casos: str, juiz=None) -> Execucao:
-    resultados = []
-    for caso in cfg.casos:
-        base = dict(id=caso.id, pergunta=caso.pergunta, rotulo=caso.rotulo)
-        try:
-            r = chamar(caso.pergunta)
-        except ErroAlvo as e:
-            resultados.append(ResultadoCaso(**base, estado="erro_app", erro=str(e), resposta=None,
-                                            contexto=None, contem_faltando=[], segundos_app=None))
-            continue
-        faltando = verificar_contem(r.texto, caso.contem)
-        correcao = fidelidade = erro = None
-        tokens0, segundos0 = (juiz.tokens, juiz.segundos) if juiz else (0, 0.0)
-        if juiz:
-            try:
-                correcao = avaliar_correcao(juiz, caso.pergunta, caso.referencia, r.texto)
-                if r.contexto is not None:
-                    fidelidade = avaliar_fidelidade(juiz, caso.pergunta, r.texto, r.contexto)
-            except ErroJuiz as e:
-                erro = str(e)
-        aprovado = (not faltando and (correcao is None or correcao.categoria == "correta")
-                    and (fidelidade is None or fidelidade.aprovada))
-        resultados.append(ResultadoCaso(
-            **base, estado="erro_juiz" if erro else "aprovado" if aprovado else "reprovado", erro=erro,
-            resposta=r.texto, contexto=r.contexto, contem_faltando=faltando, segundos_app=round(r.segundos, 2),
-            correcao=correcao, fidelidade=fidelidade,
-            tokens_juiz=juiz.tokens - tokens0 if juiz else 0,
-            segundos_juiz=round(juiz.segundos - segundos0, 2) if juiz else 0))
+    resultados, interrompida = [], False
+    try:
+        for caso in cfg.casos:
+            resultados.append(_avaliar_caso(caso, chamar, juiz))
+    except KeyboardInterrupt:
+        interrompida = True
     return Execucao(versao=__version__, data=datetime.now().isoformat(timespec="seconds"),
-                    hash_casos=hash_casos, modelo_juiz=cfg.juiz.modelo, casos=resultados)
+                    hash_casos=hash_casos, modelo_juiz=cfg.juiz.modelo, casos=resultados, interrompida=interrompida)
+
+
+def _avaliar_caso(caso, chamar, juiz) -> ResultadoCaso:
+    base = dict(id=caso.id, pergunta=caso.pergunta, rotulo=caso.rotulo)
+    try:
+        r = chamar(caso.pergunta)
+    except Exception as e:  # nunca perder a execução inteira por causa de um caso
+        erro = str(e) if isinstance(e, ErroAlvo) else f"{type(e).__name__}: {e}"
+        return ResultadoCaso(**base, estado="erro_app", erro=erro, resposta=None,
+                             contexto=None, contem_faltando=[], segundos_app=None)
+    faltando = verificar_contem(r.texto, caso.contem)
+    correcao = fidelidade = erro = None
+    tokens0, segundos0 = (juiz.tokens, juiz.segundos) if juiz else (0, 0.0)
+    if juiz:
+        try:
+            correcao = avaliar_correcao(juiz, caso.pergunta, caso.referencia, r.texto)
+            if r.contexto is not None:
+                fidelidade = avaliar_fidelidade(juiz, caso.pergunta, r.texto, r.contexto)
+        except Exception as e:  # erro inesperado do juiz também é erro_juiz, nunca reprovação
+            erro = str(e) if isinstance(e, ErroJuiz) else f"{type(e).__name__}: {e}"
+    aprovado = (not faltando and (correcao is None or correcao.categoria == "correta")
+                and (fidelidade is None or fidelidade.aprovada))
+    return ResultadoCaso(
+        **base, estado="erro_juiz" if erro else "aprovado" if aprovado else "reprovado", erro=erro,
+        resposta=r.texto, contexto=r.contexto, contem_faltando=faltando, segundos_app=round(r.segundos, 2),
+        correcao=correcao, fidelidade=fidelidade,
+        tokens_juiz=juiz.tokens - tokens0 if juiz else 0,
+        segundos_juiz=round(juiz.segundos - segundos0, 2) if juiz else 0)
 
 
 def salvar(ex: Execucao, pasta: Path) -> Path:

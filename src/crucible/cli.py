@@ -26,6 +26,9 @@ def _run(args) -> int:
     caminho = salvar(ex, args.saida)
     print(formatar_execucao(ex))
     print(f"execução salva em {caminho}")
+    if ex.interrompida:
+        print(f"interrompida (Ctrl+C): {len(ex.casos)} de {len(cfg.casos)} casos avaliados", file=sys.stderr)
+        return 130
     return 0
 
 

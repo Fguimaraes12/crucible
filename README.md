@@ -4,7 +4,7 @@
 
 Crucible executa um conjunto de casos de teste contra a API de um chatbot, avalia cada resposta e informa — de forma reproduzível — se uma mudança no sistema melhorou ou degradou a qualidade.
 
-> **Status:** em desenvolvimento. Design aprovado em [`docs/design.md`](docs/design.md); pesquisa em [`docs/pesquisa.md`](docs/pesquisa.md). O andamento está nas [issues](../../issues) e nos [marcos](../../milestones).
+> **Status:** v0.1 funcional. Design em [`docs/design.md`](docs/design.md), pesquisa em [`docs/pesquisa.md`](docs/pesquisa.md), validação do juiz em [`docs/validacao-juiz.md`](docs/validacao-juiz.md). O andamento está nas [issues](../../issues) e nos [marcos](../../milestones).
 
 ---
 
@@ -13,7 +13,8 @@ Crucible executa um conjunto de casos de teste contra a API de um chatbot, avali
 - [Motivação](#motivação)
 - [Como funciona](#como-funciona)
 - [Métricas](#métricas)
-- [Uso previsto](#uso-previsto)
+- [Instalação](#instalação)
+- [Uso](#uso)
 - [Arquitetura](#arquitetura)
 - [Princípios de design](#princípios-de-design)
 - [Escopo da v1](#escopo-da-v1)
@@ -78,9 +79,27 @@ Cada caso termina em um de quatro estados: **aprovado**, **reprovado**, **erro d
 
 Um LLM avaliando outro LLM também erra. Quando um caso tem rótulo humano, o relatório mostra a **concordância juiz × humano**.
 
-## Uso previsto
+## Instalação
 
-> Interface definida no [design](docs/design.md#4-uso); ainda não implementada.
+Requer [uv](https://docs.astral.sh/uv/) e uma chave de API compatível com OpenAI para o juiz (o padrão é a API gratuita da NVIDIA, em [build.nvidia.com](https://build.nvidia.com)).
+
+```bash
+git clone https://github.com/Fguimaraes12/crucible && cd crucible
+uv sync
+export NVIDIA_API_KEY="nvapi-..."     # Windows: setx NVIDIA_API_KEY "nvapi-..."
+```
+
+**Testar com o chatbot de exemplo** (um RAG mínimo sobre um edital fictício, em [`exemplo/`](exemplo/)):
+
+```bash
+uv run --extra exemplo uvicorn exemplo.app:app --port 8000   # terminal 1
+uv run crucible run exemplo/casos.yaml                       # terminal 2
+uv run crucible run exemplo/validacao.yaml                   # 30 respostas rotuladas: mede o juiz
+```
+
+Testes: `uv run --extra exemplo pytest`
+
+## Uso
 
 **Casos** (`casos.yaml`):
 
@@ -136,7 +155,7 @@ juiz: 18.400 tokens · 44s · concordância com rótulos 3/3
 | `relatorio` | Tabela do `run` e diff do `compare` |
 | `cli` | Comandos `run` e `compare` |
 
-Stack: **Python 3.12**, dependências `openai` e `pyyaml`. Detalhes em [`docs/design.md`](docs/design.md#6-arquitetura).
+Stack: **Python 3.12**, dependências `openai`, `httpx` e `pyyaml`. Detalhes em [`docs/design.md`](docs/design.md#6-arquitetura).
 
 ## Princípios de design
 

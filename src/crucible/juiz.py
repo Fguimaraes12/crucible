@@ -1,5 +1,7 @@
 """Cliente do LLM-juiz: pede saída JSON e valida contra um esquema pydantic."""
+import json
 import os
+import re
 import time
 from typing import TypeVar
 
@@ -17,9 +19,15 @@ class ErroJuiz(Exception):
 
 
 def extrair_json(texto: str) -> str:
-    """Isola o objeto JSON da resposta (modelos costumam cercá-lo de texto ou de ```json)."""
-    inicio, fim = texto.find("{"), texto.rfind("}")
-    return texto[inicio:fim + 1] if 0 <= inicio < fim else texto
+    """Isola o primeiro objeto JSON válido da resposta (modelos costumam cercá-lo de texto ou de ```json)."""
+    decodificador = json.JSONDecoder()
+    for inicio in (m.start() for m in re.finditer(r"\{", texto)):
+        try:
+            _, fim = decodificador.raw_decode(texto, inicio)
+            return texto[inicio:fim]
+        except ValueError:
+            continue
+    return texto
 
 
 class Juiz:
@@ -42,7 +50,7 @@ class Juiz:
             finally:
                 self.segundos += time.perf_counter() - inicio
             self.tokens += getattr(r.usage, "total_tokens", 0) or 0
-            texto = r.choices[0].message.content or ""
+            texto = (r.choices[0].message.content or "") if r.choices else ""  # filtro de conteúdo pode vir sem choices
             try:
                 return esquema.model_validate_json(extrair_json(texto))
             except ValidationError as e:
