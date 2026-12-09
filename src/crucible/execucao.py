@@ -9,7 +9,8 @@ from pydantic import BaseModel
 from crucible import __version__
 from crucible.alvo import ErroAlvo, RespostaAlvo
 from crucible.config import Config
-from crucible.metricas import verificar_contem
+from crucible.juiz import ErroJuiz
+from crucible.metricas import Correcao, Fidelidade, avaliar_correcao, avaliar_fidelidade, verificar_contem
 
 Estado = Literal["aprovado", "reprovado", "erro_app", "erro_juiz"]
 
@@ -24,6 +25,10 @@ class ResultadoCaso(BaseModel):
     contexto: list[str] | None
     contem_faltando: list[str]
     segundos_app: float | None
+    correcao: Correcao | None = None
+    fidelidade: Fidelidade | None = None  # None = não avaliada (app não devolve contexto)
+    segundos_juiz: float = 0
+    tokens_juiz: int = 0
 
 
 class Execucao(BaseModel):
@@ -49,9 +54,23 @@ def executar(cfg: Config, chamar: Callable[[str], RespostaAlvo], hash_casos: str
                                             contexto=None, contem_faltando=[], segundos_app=None))
             continue
         faltando = verificar_contem(r.texto, caso.contem)
+        correcao = fidelidade = erro = None
+        tokens0, segundos0 = (juiz.tokens, juiz.segundos) if juiz else (0, 0.0)
+        if juiz:
+            try:
+                correcao = avaliar_correcao(juiz, caso.pergunta, caso.referencia, r.texto)
+                if r.contexto is not None:
+                    fidelidade = avaliar_fidelidade(juiz, caso.pergunta, r.texto, r.contexto)
+            except ErroJuiz as e:
+                erro = str(e)
+        aprovado = (not faltando and (correcao is None or correcao.categoria == "correta")
+                    and (fidelidade is None or fidelidade.aprovada))
         resultados.append(ResultadoCaso(
-            **base, estado="reprovado" if faltando else "aprovado", erro=None, resposta=r.texto,
-            contexto=r.contexto, contem_faltando=faltando, segundos_app=round(r.segundos, 2)))
+            **base, estado="erro_juiz" if erro else "aprovado" if aprovado else "reprovado", erro=erro,
+            resposta=r.texto, contexto=r.contexto, contem_faltando=faltando, segundos_app=round(r.segundos, 2),
+            correcao=correcao, fidelidade=fidelidade,
+            tokens_juiz=juiz.tokens - tokens0 if juiz else 0,
+            segundos_juiz=round(juiz.segundos - segundos0, 2) if juiz else 0))
     return Execucao(versao=__version__, data=datetime.now().isoformat(timespec="seconds"),
                     hash_casos=hash_casos, modelo_juiz=cfg.juiz.modelo, casos=resultados)
 

@@ -3,7 +3,8 @@ import pytest
 from crucible.alvo import ErroAlvo, RespostaAlvo
 from crucible.config import Alvo, Caso, Config, JuizConfig
 from crucible.execucao import Execucao, ResultadoCaso, carregar_execucao, executar, salvar
-from crucible.metricas import verificar_contem
+from crucible.juiz import ErroJuiz
+from crucible.metricas import Afirmacao, Correcao, Fidelidade, verificar_contem
 
 
 def config(*casos):
@@ -48,6 +49,66 @@ def test_estados_sem_juiz(cfg_dois_casos):
 def test_contem_faltando_reprova(cfg_dois_casos):
     ex = executar(config(cfg_dois_casos.casos[0]), lambda p: RespostaAlvo("não sei", None, 0.1), hash_casos="abc")
     assert ex.casos[0].estado == "reprovado" and ex.casos[0].contem_faltando == ["4.500"]
+
+
+class JuizFalso:
+    def __init__(self, correcao=None, fidelidade=None, erro=None):
+        self.respostas = {Correcao: correcao, Fidelidade: fidelidade}
+        self.erro, self.tokens, self.segundos = erro, 0, 0.0
+
+    def perguntar(self, prompt, esquema):
+        self.tokens += 7
+        if self.erro:
+            raise self.erro
+        return self.respostas[esquema]
+
+
+@pytest.fixture
+def cfg_um_caso():
+    return config(Caso(id="c1", pergunta="p", referencia="R$ 4.500"))
+
+
+@pytest.fixture
+def chamar_ok():
+    return lambda p: RespostaAlvo("R$ 4.500", ["remuneração de R$ 4.500"], 0.1)
+
+
+@pytest.fixture
+def chamar_sem_contexto():
+    return lambda p: RespostaAlvo("R$ 4.500", None, 0.1)
+
+
+@pytest.fixture
+def juiz_tudo_ok():
+    return JuizFalso(correcao=Correcao(categoria="correta", justificativa=""),
+                     fidelidade=Fidelidade(afirmacoes=[], justificativa=""))
+
+
+def test_incompleta_reprova_caso(cfg_um_caso, chamar_ok):
+    juiz = JuizFalso(correcao=Correcao(categoria="incompleta", justificativa="faltou CNH"),
+                     fidelidade=Fidelidade(afirmacoes=[], justificativa=""))
+    assert executar(cfg_um_caso, chamar_ok, "abc", juiz).casos[0].estado == "reprovado"
+
+
+def test_nao_sustentada_reprova_caso(cfg_um_caso, chamar_ok):
+    juiz = JuizFalso(correcao=Correcao(categoria="correta", justificativa=""),
+                     fidelidade=Fidelidade(afirmacoes=[Afirmacao(texto="x", veredito="nao_sustentada")],
+                                           justificativa=""))
+    assert executar(cfg_um_caso, chamar_ok, "abc", juiz).casos[0].estado == "reprovado"
+
+
+def test_erro_juiz_nao_e_reprovado(cfg_um_caso, chamar_ok):
+    ex = executar(cfg_um_caso, chamar_ok, "abc", JuizFalso(erro=ErroJuiz("formato")))
+    assert ex.casos[0].estado == "erro_juiz" and "formato" in ex.casos[0].erro
+
+
+def test_sem_contexto_fidelidade_nao_avaliada(cfg_um_caso, chamar_sem_contexto, juiz_tudo_ok):
+    c = executar(cfg_um_caso, chamar_sem_contexto, "abc", juiz_tudo_ok).casos[0]
+    assert c.fidelidade is None and c.estado == "aprovado"
+
+
+def test_tokens_do_juiz_por_caso(cfg_um_caso, chamar_ok, juiz_tudo_ok):
+    assert executar(cfg_um_caso, chamar_ok, "abc", juiz_tudo_ok).casos[0].tokens_juiz == 14
 
 
 def test_salvar_e_carregar_sem_dois_pontos(tmp_path, execucao_exemplo):
