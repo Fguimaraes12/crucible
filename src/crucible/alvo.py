@@ -1,0 +1,70 @@
+"""Chamada HTTP ao chatbot avaliado e extração da resposta e do contexto."""
+import time
+from dataclasses import dataclass
+
+import httpx
+
+from crucible.config import Alvo
+
+
+class ErroAlvo(Exception):
+    pass
+
+
+@dataclass
+class RespostaAlvo:
+    texto: str
+    contexto: list[str] | None
+    segundos: float
+
+
+def preencher(corpo, pergunta: str):
+    if isinstance(corpo, dict):
+        return {k: preencher(v, pergunta) for k, v in corpo.items()}
+    if isinstance(corpo, list):
+        return [preencher(v, pergunta) for v in corpo]
+    if isinstance(corpo, str):
+        return corpo.replace("{{pergunta}}", pergunta)
+    return corpo
+
+
+def extrair(dados, caminho: str):
+    for parte in caminho.split("."):
+        if not isinstance(dados, dict) or parte not in dados:
+            raise KeyError(caminho)
+        dados = dados[parte]
+    return dados
+
+
+def chamar(alvo: Alvo, pergunta: str, cliente: httpx.Client) -> RespostaAlvo:
+    inicio = time.perf_counter()
+    try:
+        r = cliente.post(alvo.url, json=preencher(alvo.corpo, pergunta), timeout=alvo.timeout)
+    except httpx.HTTPError as e:
+        raise ErroAlvo(f"falha na requisição: {type(e).__name__}: {e}") from e
+    segundos = time.perf_counter() - inicio
+    if not r.is_success:
+        raise ErroAlvo(f"HTTP {r.status_code}: {r.text[:200]}")
+    try:
+        dados = r.json()
+    except ValueError as e:
+        raise ErroAlvo(f"resposta não é JSON: {r.text[:200]}") from e
+
+    try:
+        texto = extrair(dados, alvo.resposta)
+    except KeyError:
+        raise ErroAlvo(f"campo '{alvo.resposta}' ausente na resposta do app") from None
+    if not isinstance(texto, str):
+        raise ErroAlvo(f"campo '{alvo.resposta}' deveria ser texto, veio {type(texto).__name__}")
+
+    contexto = None
+    if alvo.contexto:
+        try:
+            contexto = extrair(dados, alvo.contexto)
+        except KeyError:
+            raise ErroAlvo(f"campo '{alvo.contexto}' (contexto) ausente na resposta do app") from None
+        if isinstance(contexto, str):
+            contexto = [contexto]
+        if not (isinstance(contexto, list) and all(isinstance(t, str) for t in contexto)):
+            raise ErroAlvo(f"campo '{alvo.contexto}' deveria ser uma lista de textos, veio {contexto!r:.100}")
+    return RespostaAlvo(texto=texto, contexto=contexto, segundos=segundos)
