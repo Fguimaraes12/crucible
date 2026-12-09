@@ -39,7 +39,7 @@ def test_http_500_vira_erro_alvo(cliente_com_status):
 
 
 def test_contexto_em_formato_inesperado(cliente_que_responde):
-    with pytest.raises(ErroAlvo, match="sources.*lista de textos"):
+    with pytest.raises(ErroAlvo, match=r"sources.*lista de textos.*lista de dict"):
         chamar(alvo(contexto="sources"), "x", cliente_que_responde({"answer": "ok", "sources": [{"t": 1}]}))
 
 

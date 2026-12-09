@@ -96,7 +96,7 @@ def formatar_execucao(ex: Execucao) -> str:
     aprovados = sum(c.estado == "aprovado" for c in ex.casos)
     avaliados = aprovados + len(reprovados)
     erros = len(ex.casos) - avaliados
-    linhas.append(f"\naprovados {aprovados}/{avaliados} · reprovados {len(reprovados)}/{avaliados} · erros {erros}")
+    linhas.append(f"\naprovados {aprovados}/{avaliados} · reprovados {len(reprovados)}/{avaliados} · erros {erros}/{len(ex.casos)}")
     if conc := concordancia(ex):
         divergentes = [c.id for c in ex.casos if c.rotulo and not c.estado.startswith("erro")
                        and (c.rotulo == "correta") != (c.estado == "aprovado")]

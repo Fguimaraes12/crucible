@@ -94,7 +94,7 @@ x01-taxa
   correção errada: A resposta informa R$ 58,00, enquanto a referência indica R$ 85,00, sendo valores contraditórios.
   contradita: A taxa de inscrição é de R$ 58,00.
 
-aprovados 1/3 · reprovados 2/3 · erros 0
+aprovados 1/3 · reprovados 2/3 · erros 0/3
 juiz (nvidia/nemotron-3.5-super-vl-120b-a12b): 4.800 tokens · 27s
 ```
 

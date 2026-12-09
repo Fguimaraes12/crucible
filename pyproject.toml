@@ -5,7 +5,7 @@ description = "Ferramenta de avaliação para chatbots com RAG"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
-dependencies = ["openai", "pyyaml", "httpx"]
+dependencies = ["openai", "pyyaml", "httpx", "pydantic"]
 
 [project.scripts]
 crucible = "crucible.cli:main"

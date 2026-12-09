@@ -67,6 +67,7 @@ source = { editable = "." }
 dependencies = [
     { name = "httpx" },
     { name = "openai" },
+    { name = "pydantic" },
     { name = "pyyaml" },
 ]
 
@@ -88,6 +89,7 @@ requires-dist = [
     { name = "httpx" },
     { name = "numpy", marker = "extra == 'exemplo'" },
     { name = "openai" },
+    { name = "pydantic" },
     { name = "pyyaml" },
     { name = "uvicorn", marker = "extra == 'exemplo'" },
 ]

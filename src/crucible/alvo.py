@@ -66,5 +66,8 @@ def chamar(alvo: Alvo, pergunta: str, cliente: httpx.Client) -> RespostaAlvo:
         if isinstance(contexto, str):
             contexto = [contexto]
         if not (isinstance(contexto, list) and all(isinstance(t, str) for t in contexto)):
-            raise ErroAlvo(f"campo '{alvo.contexto}' deveria ser uma lista de textos, veio {contexto!r:.100}")
+            tipo = type(contexto).__name__
+            if isinstance(contexto, list):
+                tipo = f"lista de {', '.join(sorted({type(t).__name__ for t in contexto}))}"
+            raise ErroAlvo(f"campo '{alvo.contexto}' deveria ser uma lista de textos, veio {tipo}: {contexto!r:.100}")
     return RespostaAlvo(texto=texto, contexto=contexto, segundos=segundos)

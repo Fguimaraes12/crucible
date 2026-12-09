@@ -1,5 +1,5 @@
 from crucible.execucao import Execucao, ResultadoCaso
-from crucible.relatorio import comparar, concordancia
+from crucible.relatorio import comparar, concordancia, formatar_execucao
 
 
 def execucao_com_estados(estados, tokens=0, modelo="m"):
@@ -49,3 +49,8 @@ def test_concordancia_ignora_sem_rotulo_e_erros():
 
 def test_concordancia_sem_rotulos_e_none():
     assert concordancia(execucao_com([(None, "aprovado")])) is None
+
+
+def test_rodape_mostra_erros_sobre_o_total():
+    ex = execucao_com_estados({"x": "aprovado", "y": "reprovado", "z": "erro_app"})
+    assert "aprovados 1/2 · reprovados 1/2 · erros 1/3" in formatar_execucao(ex)
