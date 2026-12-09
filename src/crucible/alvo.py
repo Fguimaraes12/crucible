@@ -40,7 +40,7 @@ def chamar(alvo: Alvo, pergunta: str, cliente: httpx.Client) -> RespostaAlvo:
     inicio = time.perf_counter()
     try:
         r = cliente.post(alvo.url, json=preencher(alvo.corpo, pergunta), timeout=alvo.timeout)
-    except httpx.HTTPError as e:
+    except (httpx.HTTPError, httpx.InvalidURL) as e:  # InvalidURL não herda de HTTPError
         raise ErroAlvo(f"falha na requisição: {type(e).__name__}: {e}") from e
     segundos = time.perf_counter() - inicio
     if not r.is_success:

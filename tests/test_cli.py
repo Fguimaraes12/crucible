@@ -1,4 +1,6 @@
+from crucible import cli
 from crucible.cli import main
+from crucible.juiz import ErroJuizFatal
 from crucible.execucao import Execucao, salvar
 
 
@@ -19,3 +21,17 @@ def test_cli_config_invalida(tmp_path, capsys):
     p.write_text("casos: []", encoding="utf-8")
     assert main(["run", str(p)]) == 2
     assert "alvo" in capsys.readouterr().err
+
+
+def test_cli_erro_fatal_do_juiz_sai_com_2(tmp_path, capsys, monkeypatch):
+    p = tmp_path / "c.yaml"
+    p.write_text("""
+alvo: {url: "http://app", corpo: {}, resposta: answer}
+juiz: {modelo: m, url: "http://juiz", chave_env: PATH}
+casos: [{id: a, pergunta: p, referencia: r}]
+""", encoding="utf-8")
+    def explode(*a, **kw):
+        raise ErroJuizFatal("HTTP 401: chave inválida")
+    monkeypatch.setattr(cli, "executar", explode)
+    assert main(["run", str(p)]) == 2
+    assert "401" in capsys.readouterr().err

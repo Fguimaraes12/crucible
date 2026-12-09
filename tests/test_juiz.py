@@ -4,7 +4,10 @@ import pytest
 from pydantic import BaseModel
 
 from crucible.config import JuizConfig
-from crucible.juiz import ErroJuiz, Juiz, extrair_json
+import httpx
+import openai
+
+from crucible.juiz import ErroJuiz, ErroJuizFatal, Juiz, extrair_json
 
 
 class Saida(BaseModel):
@@ -51,3 +54,12 @@ def test_nova_tentativa_e_sucesso(cliente_falso):
 def test_duas_falhas_viram_erro_juiz(cliente_falso):
     with pytest.raises(ErroJuiz, match="formato"):
         Juiz(cfg_juiz(), cliente_falso(["nada", "ainda nada"])).perguntar("p", Saida)
+
+
+@pytest.mark.parametrize("classe,status", [(openai.AuthenticationError, 401), (openai.NotFoundError, 404)])
+def test_chave_ou_modelo_errado_e_fatal(classe, status):
+    def create(**kw):
+        raise classe("recusado", response=httpx.Response(status, request=httpx.Request("POST", "http://juiz")), body=None)
+    cliente = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    with pytest.raises(ErroJuizFatal, match=str(status)):
+        Juiz(cfg_juiz(), cliente).perguntar("p", Saida)

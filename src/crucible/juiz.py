@@ -18,6 +18,13 @@ class ErroJuiz(Exception):
     pass
 
 
+class ErroJuizFatal(ErroJuiz):
+    """Chave, modelo ou URL do juiz errados: todos os casos falhariam igual, então a execução para."""
+
+
+FATAIS = (openai.AuthenticationError, openai.PermissionDeniedError, openai.NotFoundError)
+
+
 def extrair_json(texto: str) -> str:
     """Isola o primeiro objeto JSON válido da resposta (modelos costumam cercá-lo de texto ou de ```json)."""
     decodificador = json.JSONDecoder()
@@ -45,6 +52,8 @@ class Juiz:
                 r = self.cliente.chat.completions.create(
                     model=self.cfg.modelo, messages=[{"role": "user", "content": prompt}],
                     max_tokens=self.cfg.max_tokens, temperature=0, timeout=self.cfg.timeout)
+            except FATAIS as e:
+                raise ErroJuizFatal(f"juiz recusou a chamada (HTTP {e.status_code}): {e} — confira chave_env, url e modelo do juiz") from e
             except openai.APIError as e:
                 raise ErroJuiz(f"falha na API do juiz: {type(e).__name__}: {e}") from e
             finally:

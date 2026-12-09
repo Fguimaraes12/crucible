@@ -130,18 +130,26 @@ crucible run casos.yaml              # salva em .crucible/execucoes/
 crucible compare <anterior> <atual>
 ```
 
-**Saída:**
+**Saída** (trecho de uma execução real):
 
 ```
-caso             correção      fidelidade         app    juiz
-prazo-inscricao  ✅ correta    ✅ 2/2 sustent.    1.1s   9s
-salario-cargo    ❌ errada     ❌ 1/2 (1 contr.)  1.3s   12s
-requisitos       ⚠️ incompleta ✅ 1/1 sustent.    1.2s   7s
-vagas-pcd        ⛔ erro do juiz: resposta não é JSON válido
+caso            correção        fidelidade                contem    app     juiz
+c01-vagas       ✅ correta       ✅ 1/1 sustent.            ✅         0.0     10s
+i01-requisitos  ⚠️ incompleta   ✅ 1/1 sustent.            ✅         0.0     10s
+x01-taxa        ❌ errada        ❌ 0/1 sustent. (1 contr.) ✅         0.0     7s
 
-aprovados 1/3 · reprovados 2/3 · erros 1
-juiz: 18.400 tokens · 44s · concordância com rótulos 3/3
+motivos das reprovações:
+i01-requisitos
+  correção incompleta: A resposta cita apenas a CNH categoria B e omite o requisito de nível superior em qualquer área.
+x01-taxa
+  correção errada: A resposta informa R$ 58,00, enquanto a referência indica R$ 85,00, sendo valores contraditórios.
+  contradita: A taxa de inscrição é de R$ 58,00.
+
+aprovados 1/3 · reprovados 2/3 · erros 0
+juiz (nvidia/nemotron-3.5-super-vl-120b-a12b): 4.800 tokens · 27s
 ```
+
+**Para usar no seu próprio chatbot**, siga o [guia](docs/guia.md): como mapear a API, escrever casos, ler o relatório e o que ainda não é suportado.
 
 ## Arquitetura
 

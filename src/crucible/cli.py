@@ -9,7 +9,7 @@ import httpx
 from crucible import alvo
 from crucible.config import ErroConfig, carregar
 from crucible.execucao import carregar_execucao, executar, hash_arquivo, salvar
-from crucible.juiz import Juiz
+from crucible.juiz import ErroJuizFatal, Juiz
 from crucible.relatorio import comparar, formatar_execucao
 
 PASTA_EXECUCOES = Path(".crucible/execucoes")
@@ -21,8 +21,12 @@ def _run(args) -> int:
     except ErroConfig as e:
         print(f"erro: {e}", file=sys.stderr)
         return 2
-    with httpx.Client() as cliente:
-        ex = executar(cfg, partial(alvo.chamar, cfg.alvo, cliente=cliente), hash_arquivo(args.casos), Juiz(cfg.juiz))
+    try:
+        with httpx.Client() as cliente:
+            ex = executar(cfg, partial(alvo.chamar, cfg.alvo, cliente=cliente), hash_arquivo(args.casos), Juiz(cfg.juiz))
+    except ErroJuizFatal as e:
+        print(f"erro: {e}", file=sys.stderr)
+        return 2
     caminho = salvar(ex, args.saida)
     print(formatar_execucao(ex))
     print(f"execução salva em {caminho}")

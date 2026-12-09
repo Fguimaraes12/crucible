@@ -1,0 +1,48 @@
+name: Feedback de teste
+description: Rodou o Crucible no seu chatbot? Conte como foi.
+title: "[feedback] "
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: app
+    attributes:
+      label: Em que chatbot você rodou?
+      description: Domínio, como a API responde (tem os trechos recuperados?) e qual juiz usou.
+      placeholder: "Ex.: FAQ interno de RH, FastAPI, devolve {answer, docs: [...]}, juiz NVIDIA padrão."
+    validations:
+      required: true
+  - type: dropdown
+    id: chegou
+    attributes:
+      label: Até onde você chegou?
+      options:
+        - Não consegui configurar o alvo
+        - Rodou, mas com muitos erros (erro_app / erro_juiz)
+        - Rodou e li o relatório
+        - Rodou mais de uma vez e usei o compare
+    validations:
+      required: true
+  - type: textarea
+    id: travou
+    attributes:
+      label: O que travou ou confundiu?
+      description: Mensagens de erro, campos do YAML, formato da API que não coube, partes do guia que não ajudaram.
+  - type: textarea
+    id: discordou
+    attributes:
+      label: Onde o juiz discordou de você?
+      description: Casos que ele aprovou e você reprovaria, ou o contrário. Cole a pergunta, a resposta e a justificativa do juiz (estão em .crucible/execucoes/*.json).
+  - type: textarea
+    id: achou
+    attributes:
+      label: Ele achou algum problema real no seu chatbot?
+      description: Algo que você não sabia antes de rodar.
+  - type: textarea
+    id: faltou
+    attributes:
+      label: O que faltou para você usar isso de novo?
+  - type: input
+    id: tamanho
+    attributes:
+      label: Quantos casos e quanto tempo levou?
+      placeholder: "Ex.: 15 casos, ~3 min"

@@ -46,3 +46,9 @@ def test_contexto_em_formato_inesperado(cliente_que_responde):
 def test_contexto_configurado_mas_ausente(cliente_que_responde):
     with pytest.raises(ErroAlvo, match="sources"):
         chamar(alvo(contexto="sources"), "x", cliente_que_responde({"answer": "ok"}))
+
+
+def test_url_malformada_vira_erro_alvo(cliente_que_responde):
+    a = Alvo(url="http://[::1", corpo={}, resposta="answer")
+    with pytest.raises(ErroAlvo, match="requisição"):
+        chamar(a, "p", cliente_que_responde({}))

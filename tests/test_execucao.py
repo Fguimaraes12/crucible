@@ -3,7 +3,7 @@ import pytest
 from crucible.alvo import ErroAlvo, RespostaAlvo
 from crucible.config import Alvo, Caso, Config, JuizConfig
 from crucible.execucao import Execucao, ResultadoCaso, carregar_execucao, executar, salvar
-from crucible.juiz import ErroJuiz
+from crucible.juiz import ErroJuiz, ErroJuizFatal
 from crucible.metricas import Afirmacao, Correcao, Fidelidade, verificar_contem
 
 
@@ -137,3 +137,8 @@ def test_salvar_e_carregar_sem_dois_pontos(tmp_path, execucao_exemplo):
     assert ":" not in caminho.name
     assert "salário" in caminho.read_text(encoding="utf-8")  # UTF-8 legível, sem \u escapes
     assert carregar_execucao(caminho) == execucao_exemplo
+
+
+def test_erro_fatal_do_juiz_interrompe_a_execucao(cfg_dois_casos, chamar_ok):
+    with pytest.raises(ErroJuizFatal):
+        executar(cfg_dois_casos, chamar_ok, "abc", JuizFalso(erro=ErroJuizFatal("chave inválida")))

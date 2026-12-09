@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from crucible import __version__
 from crucible.alvo import ErroAlvo, RespostaAlvo
 from crucible.config import Config
-from crucible.juiz import ErroJuiz
+from crucible.juiz import ErroJuiz, ErroJuizFatal
 from crucible.metricas import Correcao, Fidelidade, avaliar_correcao, avaliar_fidelidade, verificar_contem
 
 Estado = Literal["aprovado", "reprovado", "erro_app", "erro_juiz"]
@@ -71,6 +71,8 @@ def _avaliar_caso(caso, chamar, juiz) -> ResultadoCaso:
             correcao = avaliar_correcao(juiz, caso.pergunta, caso.referencia, r.texto)
             if r.contexto is not None:
                 fidelidade = avaliar_fidelidade(juiz, caso.pergunta, r.texto, r.contexto)
+        except ErroJuizFatal:
+            raise
         except Exception as e:  # erro inesperado do juiz também é erro_juiz, nunca reprovação
             erro = str(e) if isinstance(e, ErroJuiz) else f"{type(e).__name__}: {e}"
     aprovado = (not faltando and (correcao is None or correcao.categoria == "correta")
