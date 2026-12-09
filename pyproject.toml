@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Ferramenta de avaliação para chatbots com RAG"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["openai", "pyyaml"]
+dependencies = ["openai", "pyyaml", "httpx"]
 
 [project.scripts]
 crucible = "crucible.cli:main"
