@@ -213,3 +213,7 @@ Stack: **Python 3.12**, dependências `openai`, `httpx` e `pyyaml`. Detalhes em 
 | [Ragas](https://github.com/explodinggradients/ragas) | Métricas específicas para pipelines de RAG |
 
 A comparação prática das três, com os mesmos casos e o mesmo juiz, está em [`docs/pesquisa.md`](docs/pesquisa.md). Nenhuma detectou todos os tipos de erro; as lacunas encontradas definiram o design do Crucible.
+
+## Licença
+
+[MIT](LICENSE).

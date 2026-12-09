@@ -3,6 +3,7 @@ name = "crucible"
 version = "0.1.0"
 description = "Ferramenta de avaliação para chatbots com RAG"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = ["openai", "pyyaml", "httpx"]
 
