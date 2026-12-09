@@ -1,5 +1,37 @@
 from crucible.execucao import Execucao, ResultadoCaso
-from crucible.relatorio import concordancia
+from crucible.relatorio import comparar, concordancia
+
+
+def execucao_com_estados(estados, tokens=0, modelo="m"):
+    casos = [ResultadoCaso(id=i, pergunta="p", rotulo=None, estado=e, erro="x" if e.startswith("erro") else None,
+                           resposta="r", contexto=None, contem_faltando=[], segundos_app=0.1, tokens_juiz=tokens)
+             for i, e in estados.items()]
+    return Execucao(versao="0.1.0", data="2026-12-09T15:30:00", hash_casos="abc", modelo_juiz=modelo, casos=casos)
+
+
+def test_regressao_melhora_e_erro_separados():
+    a = execucao_com_estados({"x": "aprovado", "y": "reprovado", "z": "aprovado"})
+    b = execucao_com_estados({"x": "reprovado", "y": "aprovado", "z": "erro_juiz"})
+    saida = comparar(a, b)
+    assert "regressões (aprovado → reprovado): x" in saida
+    assert "melhoras   (reprovado → aprovado): y" in saida
+    assert "erros novos: z (juiz)" in saida
+    assert "aprovados 2/3 → 1/2" in saida
+
+
+def test_casos_que_so_existem_em_uma_execucao():
+    saida = comparar(execucao_com_estados({"x": "aprovado"}), execucao_com_estados({"w": "aprovado"}))
+    assert "removidos: x" in saida and "novos: w" in saida
+
+
+def test_avisa_modelo_do_juiz_diferente():
+    saida = comparar(execucao_com_estados({"x": "aprovado"}, modelo="a"), execucao_com_estados({"x": "aprovado"}, modelo="b"))
+    assert "atenção: modelo do juiz mudou (a → b)" in saida
+
+
+def test_variacao_de_tokens():
+    saida = comparar(execucao_com_estados({"x": "aprovado"}, tokens=100), execucao_com_estados({"x": "aprovado"}, tokens=88))
+    assert "tokens do juiz −12%" in saida
 
 
 def execucao_com(pares):

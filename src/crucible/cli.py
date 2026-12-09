@@ -8,9 +8,9 @@ import httpx
 
 from crucible import alvo
 from crucible.config import ErroConfig, carregar
-from crucible.execucao import executar, hash_arquivo, salvar
+from crucible.execucao import carregar_execucao, executar, hash_arquivo, salvar
 from crucible.juiz import Juiz
-from crucible.relatorio import formatar_execucao
+from crucible.relatorio import comparar, formatar_execucao
 
 PASTA_EXECUCOES = Path(".crucible/execucoes")
 
@@ -29,6 +29,16 @@ def _run(args) -> int:
     return 0
 
 
+def _compare(args) -> int:
+    try:
+        anterior, atual = carregar_execucao(args.anterior), carregar_execucao(args.atual)
+    except (OSError, ValueError) as e:  # arquivo ausente ou JSON inválido (ValidationError é ValueError)
+        print(f"erro: não foi possível ler a execução: {e}", file=sys.stderr)
+        return 2
+    print(comparar(anterior, atual))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     for fluxo in (sys.stdout, sys.stderr):  # console do Windows pode não ser UTF-8
         if hasattr(fluxo, "reconfigure"):
@@ -39,6 +49,10 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("casos", type=Path)
     run.add_argument("--saida", type=Path, default=PASTA_EXECUCOES)
     run.set_defaults(func=_run)
+    compare = sub.add_parser("compare", help="compara duas execuções salvas")
+    compare.add_argument("anterior", type=Path)
+    compare.add_argument("atual", type=Path)
+    compare.set_defaults(func=_compare)
     args = parser.parse_args(argv)
     return args.func(args)
 

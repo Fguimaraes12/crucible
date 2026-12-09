@@ -26,6 +26,45 @@ def _motivos(c: ResultadoCaso) -> list[str]:
     return linhas
 
 
+def _placar(ex: Execucao) -> str:
+    aprovados = sum(c.estado == "aprovado" for c in ex.casos)
+    avaliados = sum(c.estado in ("aprovado", "reprovado") for c in ex.casos)
+    return f"{aprovados}/{avaliados}"
+
+
+def comparar(anterior: Execucao, atual: Execucao) -> str:
+    antes = {c.id: c for c in anterior.casos}
+    depois = {c.id: c for c in atual.casos}
+    comuns = [i for i in depois if i in antes]
+    linhas = []
+    if anterior.modelo_juiz != atual.modelo_juiz:
+        linhas.append(f"atenção: modelo do juiz mudou ({anterior.modelo_juiz} → {atual.modelo_juiz})")
+    if anterior.hash_casos != atual.hash_casos:
+        linhas.append(f"atenção: o arquivo de casos mudou (hash {anterior.hash_casos} → {atual.hash_casos})")
+
+    def transicao(de, para):
+        return [i for i in comuns if antes[i].estado == de and depois[i].estado == para]
+
+    erros_novos = [f"{i} ({depois[i].estado.removeprefix('erro_')})" for i in depois
+                   if depois[i].estado.startswith("erro") and not (i in antes and antes[i].estado == depois[i].estado)]
+    linhas.append(f"regressões (aprovado → reprovado): {', '.join(transicao('aprovado', 'reprovado')) or 'nenhuma'}")
+    linhas.append(f"melhoras   (reprovado → aprovado): {', '.join(transicao('reprovado', 'aprovado')) or 'nenhuma'}")
+    if erros_novos:
+        linhas.append(f"erros novos: {', '.join(erros_novos)}")
+    if novos := [i for i in depois if i not in antes]:
+        linhas.append(f"novos: {', '.join(novos)}")
+    if removidos := [i for i in antes if i not in depois]:
+        linhas.append(f"removidos: {', '.join(removidos)}")
+
+    rodape = f"aprovados {_placar(anterior)} → {_placar(atual)}"
+    tokens_antes = sum(c.tokens_juiz for c in anterior.casos)
+    if tokens_antes:
+        variacao = (sum(c.tokens_juiz for c in atual.casos) - tokens_antes) / tokens_antes
+        rodape += f" · tokens do juiz {variacao:+.0%}".replace("-", "−")
+    linhas.append(rodape)
+    return "\n".join(linhas)
+
+
 def concordancia(ex: Execucao) -> tuple[int, int] | None:
     """(acordos, total) entre o veredito do Crucible e o rótulo humano; rótulo `correta` espera aprovado."""
     rotulados = [c for c in ex.casos if c.rotulo and not c.estado.startswith("erro")]
