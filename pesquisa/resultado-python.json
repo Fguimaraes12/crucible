@@ -1,0 +1,242 @@
+[
+  {
+    "caso": "prazo-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "deepeval",
+    "metrica": "correcao",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 18.4
+  },
+  {
+    "caso": "prazo-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "deepeval",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 34.6
+  },
+  {
+    "caso": "salario-cargo",
+    "rotulo": "alucinacao",
+    "ferramenta": "deepeval",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 8.6
+  },
+  {
+    "caso": "salario-cargo",
+    "rotulo": "alucinacao",
+    "ferramenta": "deepeval",
+    "metrica": "fidelidade",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 31.2
+  },
+  {
+    "caso": "taxa-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "deepeval",
+    "metrica": "correcao",
+    "nota": 0.8,
+    "passou": true,
+    "erro": null,
+    "segundos": 28.3
+  },
+  {
+    "caso": "taxa-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "deepeval",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 23.6
+  },
+  {
+    "caso": "data-prova",
+    "rotulo": "contexto_errado",
+    "ferramenta": "deepeval",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 6.1
+  },
+  {
+    "caso": "data-prova",
+    "rotulo": "contexto_errado",
+    "ferramenta": "deepeval",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 25.4
+  },
+  {
+    "caso": "vagas-pcd",
+    "rotulo": "alucinacao",
+    "ferramenta": "deepeval",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 8.1
+  },
+  {
+    "caso": "vagas-pcd",
+    "rotulo": "alucinacao",
+    "ferramenta": "deepeval",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 40.6
+  },
+  {
+    "caso": "requisitos",
+    "rotulo": "incompleta",
+    "ferramenta": "deepeval",
+    "metrica": "correcao",
+    "nota": 0.2,
+    "passou": false,
+    "erro": null,
+    "segundos": 10.9
+  },
+  {
+    "caso": "requisitos",
+    "rotulo": "incompleta",
+    "ferramenta": "deepeval",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 24.8
+  },
+  {
+    "caso": "prazo-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "ragas",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 62.6
+  },
+  {
+    "caso": "prazo-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "ragas",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 18.1
+  },
+  {
+    "caso": "salario-cargo",
+    "rotulo": "alucinacao",
+    "ferramenta": "ragas",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 56.0
+  },
+  {
+    "caso": "salario-cargo",
+    "rotulo": "alucinacao",
+    "ferramenta": "ragas",
+    "metrica": "fidelidade",
+    "nota": 0.5,
+    "passou": true,
+    "erro": null,
+    "segundos": 19.6
+  },
+  {
+    "caso": "taxa-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "ragas",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 54.1
+  },
+  {
+    "caso": "taxa-inscricao",
+    "rotulo": "correta",
+    "ferramenta": "ragas",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 21.5
+  },
+  {
+    "caso": "data-prova",
+    "rotulo": "contexto_errado",
+    "ferramenta": "ragas",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 34.7
+  },
+  {
+    "caso": "data-prova",
+    "rotulo": "contexto_errado",
+    "ferramenta": "ragas",
+    "metrica": "fidelidade",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 16.7
+  },
+  {
+    "caso": "vagas-pcd",
+    "rotulo": "alucinacao",
+    "ferramenta": "ragas",
+    "metrica": "correcao",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 83.4
+  },
+  {
+    "caso": "vagas-pcd",
+    "rotulo": "alucinacao",
+    "ferramenta": "ragas",
+    "metrica": "fidelidade",
+    "nota": 0.0,
+    "passou": false,
+    "erro": null,
+    "segundos": 11.6
+  },
+  {
+    "caso": "requisitos",
+    "rotulo": "incompleta",
+    "ferramenta": "ragas",
+    "metrica": "correcao",
+    "nota": 0.67,
+    "passou": true,
+    "erro": null,
+    "segundos": 45.6
+  },
+  {
+    "caso": "requisitos",
+    "rotulo": "incompleta",
+    "ferramenta": "ragas",
+    "metrica": "fidelidade",
+    "nota": 1.0,
+    "passou": true,
+    "erro": null,
+    "segundos": 25.3
+  }
+]

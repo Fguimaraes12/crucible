@@ -1,0 +1,25 @@
+# Avalia respostas já prontas (casos.yaml): o provider "echo" devolve o próprio prompt, ou seja, a `resposta`.
+# Rodar dentro de pesquisa/:  npx promptfoo@latest eval -c promptfoo.yaml
+description: Pesquisa #1 - promptfoo com Nemotron como juiz
+
+prompts:
+  - "{{resposta}}"
+
+providers:
+  - echo
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b
+      config:
+        apiBaseUrl: https://integrate.api.nvidia.com/v1
+        apiKeyEnvar: NVIDIA_API_KEY
+        max_tokens: 4000  # modelo raciocina antes de responder; limite baixo gera resposta vazia
+  assert:
+    - type: factuality          # correção: compara com a referência
+      value: "{{referencia}}"
+    - type: context-faithfulness  # fidelidade: a resposta está sustentada pelo contexto?
+      threshold: 0.7
+
+tests: file://casos.yaml

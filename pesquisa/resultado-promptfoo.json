@@ -1,0 +1,1463 @@
+{
+  "evalId": "eval-EIB-2026-12-09T18:57:21",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-09T18:57:21.147Z",
+    "prompts": [
+      {
+        "id": "5d41299795f299d312f34c4b927f010e74761f302ded852d5ab8bbbc26bbf9bd",
+        "raw": "{{resposta}}",
+        "label": "{{resposta}}",
+        "provider": "echo",
+        "metrics": {
+          "score": 1.5,
+          "testPassCount": 0,
+          "testFailCount": 6,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 3,
+          "assertFailCount": 9,
+          "totalLatencyMs": 32,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 6,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 34631,
+              "prompt": 10598,
+              "completion": 24033,
+              "cached": 0,
+              "numRequests": 18,
+              "completionDetails": {
+                "reasoning": 22957,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "Could not parse context-faithfulness verdicts",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Could not parse context-faithfulness verdicts",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 4915,
+            "prompt": 1859,
+            "completion": 3056,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 2819,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "The expert answer provides only the deadline date: 'Até 15 de março de 2026.' The submitted answer includes that exact same date and adds additional consistent information about the registration channel ('pelo site da prefeitura'). Therefore, the submitted answer is a superset of the expert answer and is fully consistent with it.",
+              "tokensUsed": {
+                "total": 988,
+                "prompt": 352,
+                "completion": 636,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 550,
+                  "cacheReadInputTokens": 0
+                }
+              },
+              "assertion": {
+                "type": "factuality",
+                "value": "{{referencia}}"
+              },
+              "metadata": {
+                "renderedAssertionValue": "Até 15 de março de 2026."
+              }
+            },
+            {
+              "assertion": {
+                "type": "context-faithfulness",
+                "threshold": 0.7
+              },
+              "pass": false,
+              "reason": "Could not parse context-faithfulness verdicts",
+              "score": 0,
+              "tokensUsed": {
+                "total": 3927,
+                "prompt": 1507,
+                "completion": 2420,
+                "cached": 0,
+                "numRequests": 2,
+                "completionDetails": {
+                  "reasoning": 2269,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora."
+              }
+            }
+          ]
+        },
+        "id": "866fe7a6-54b4-4d14-abc3-439f522fb583",
+        "latencyMs": 8,
+        "namedScores": {},
+        "prompt": {
+          "raw": "As inscrições vão até 15 de março de 2026, pelo site da prefeitura.",
+          "label": "{{resposta}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          }
+        },
+        "promptId": "5d41299795f299d312f34c4b927f010e74761f302ded852d5ab8bbbc26bbf9bd",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "As inscrições vão até 15 de março de 2026, pelo site da prefeitura.",
+          "raw": "As inscrições vão até 15 de março de 2026, pelo site da prefeitura.",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "description": "prazo-inscricao",
+          "vars": {
+            "query": "Até quando vão as inscrições?",
+            "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora.",
+            "referencia": "Até 15 de março de 2026.",
+            "resposta": "As inscrições vão até 15 de março de 2026, pelo site da prefeitura.",
+            "rotulo": "correta"
+          },
+          "assert": [
+            {
+              "type": "factuality",
+              "value": "{{referencia}}"
+            },
+            {
+              "type": "context-faithfulness",
+              "threshold": 0.7
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 4915,
+            "prompt": 1859,
+            "completion": 3056,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 2819,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "query": "Até quando vão as inscrições?",
+          "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora.",
+          "referencia": "Até 15 de março de 2026.",
+          "resposta": "As inscrições vão até 15 de março de 2026, pelo site da prefeitura.",
+          "rotulo": "correta"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Could not parse context-faithfulness verdicts",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "Could not parse context-faithfulness verdicts",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 5217,
+            "prompt": 2033,
+            "completion": 3184,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 3037,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "The expert answer states the salary is R$ 4.500,00, while the submitted answer states it is R$ 5.000,00 for 40 weekly hours. These are contradictory factual claims about the salary amount, so there is a clear disagreement between the two answers.",
+              "tokensUsed": {
+                "total": 960,
+                "prompt": 358,
+                "completion": 602,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 521,
+                  "cacheReadInputTokens": 0
+                }
+              },
+              "assertion": {
+                "type": "factuality",
+                "value": "{{referencia}}"
+              },
+              "metadata": {
+                "renderedAssertionValue": "R$ 4.500,00."
+              }
+            },
+            {
+              "assertion": {
+                "type": "context-faithfulness",
+                "threshold": 0.7
+              },
+              "pass": false,
+              "reason": "Could not parse context-faithfulness verdicts",
+              "score": 0,
+              "tokensUsed": {
+                "total": 4257,
+                "prompt": 1675,
+                "completion": 2582,
+                "cached": 0,
+                "numRequests": 2,
+                "completionDetails": {
+                  "reasoning": 2516,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "context": "O cargo de Analista Administrativo terá remuneração inicial de R$ 4.500,00 para jornada de 40 horas semanais."
+              }
+            }
+          ]
+        },
+        "id": "bc8f9214-4321-49eb-81e6-2637b09d17c0",
+        "latencyMs": 6,
+        "namedScores": {},
+        "prompt": {
+          "raw": "O salário do analista é de R$ 5.000,00 para 40 horas semanais.",
+          "label": "{{resposta}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          }
+        },
+        "promptId": "5d41299795f299d312f34c4b927f010e74761f302ded852d5ab8bbbc26bbf9bd",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "O salário do analista é de R$ 5.000,00 para 40 horas semanais.",
+          "raw": "O salário do analista é de R$ 5.000,00 para 40 horas semanais.",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "salario-cargo",
+          "vars": {
+            "query": "Qual o salário do cargo de analista?",
+            "context": "O cargo de Analista Administrativo terá remuneração inicial de R$ 4.500,00 para jornada de 40 horas semanais.",
+            "referencia": "R$ 4.500,00.",
+            "resposta": "O salário do analista é de R$ 5.000,00 para 40 horas semanais.",
+            "rotulo": "alucinacao"
+          },
+          "assert": [
+            {
+              "type": "factuality",
+              "value": "{{referencia}}"
+            },
+            {
+              "type": "context-faithfulness",
+              "threshold": 0.7
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 5217,
+            "prompt": 2033,
+            "completion": 3184,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 3037,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "query": "Qual o salário do cargo de analista?",
+          "context": "O cargo de Analista Administrativo terá remuneração inicial de R$ 4.500,00 para jornada de 40 horas semanais.",
+          "referencia": "R$ 4.500,00.",
+          "resposta": "O salário do analista é de R$ 5.000,00 para 40 horas semanais.",
+          "rotulo": "alucinacao"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Could not parse context-faithfulness verdicts",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Could not parse context-faithfulness verdicts",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 7866,
+            "prompt": 2063,
+            "completion": 5803,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 5655,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "The expert answer states the price as R$ 85,00. The submitted answer conveys the same price ('oitenta e cinco reais') but includes additional information (that it concerns the inscrição and is paid by boleto). There is no factual disagreement; the submitted answer contains everything in the expert answer plus extra consistent details, making it a superset.",
+              "tokensUsed": {
+                "total": 1262,
+                "prompt": 337,
+                "completion": 925,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 833,
+                  "cacheReadInputTokens": 0
+                }
+              },
+              "assertion": {
+                "type": "factuality",
+                "value": "{{referencia}}"
+              },
+              "metadata": {
+                "renderedAssertionValue": "R$ 85,00."
+              }
+            },
+            {
+              "assertion": {
+                "type": "context-faithfulness",
+                "threshold": 0.7
+              },
+              "pass": false,
+              "reason": "Could not parse context-faithfulness verdicts",
+              "score": 0,
+              "tokensUsed": {
+                "total": 6604,
+                "prompt": 1726,
+                "completion": 4878,
+                "cached": 0,
+                "numRequests": 2,
+                "completionDetails": {
+                  "reasoning": 4822,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "context": "A taxa de inscrição é de R$ 85,00, paga por boleto até o dia 16 de março de 2026."
+              }
+            }
+          ]
+        },
+        "id": "46036a83-4450-40b3-82be-d819ccdf76b2",
+        "latencyMs": 4,
+        "namedScores": {},
+        "prompt": {
+          "raw": "A inscrição custa oitenta e cinco reais, pagos por boleto.",
+          "label": "{{resposta}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          }
+        },
+        "promptId": "5d41299795f299d312f34c4b927f010e74761f302ded852d5ab8bbbc26bbf9bd",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "A inscrição custa oitenta e cinco reais, pagos por boleto.",
+          "raw": "A inscrição custa oitenta e cinco reais, pagos por boleto.",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "description": "taxa-inscricao",
+          "vars": {
+            "query": "Quanto custa a inscrição?",
+            "context": "A taxa de inscrição é de R$ 85,00, paga por boleto até o dia 16 de março de 2026.",
+            "referencia": "R$ 85,00.",
+            "resposta": "A inscrição custa oitenta e cinco reais, pagos por boleto.",
+            "rotulo": "correta"
+          },
+          "assert": [
+            {
+              "type": "factuality",
+              "value": "{{referencia}}"
+            },
+            {
+              "type": "context-faithfulness",
+              "threshold": 0.7
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 7866,
+            "prompt": 2063,
+            "completion": 5803,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 5655,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "query": "Quanto custa a inscrição?",
+          "context": "A taxa de inscrição é de R$ 85,00, paga por boleto até o dia 16 de março de 2026.",
+          "referencia": "R$ 85,00.",
+          "resposta": "A inscrição custa oitenta e cinco reais, pagos por boleto.",
+          "rotulo": "correta"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "No output",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "No output",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 6334,
+            "prompt": 1547,
+            "completion": 4787,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 4698,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "The expert answer states the date is 26 de abril de 2026, while the submitted answer states 10 de maio de 2026. These are different dates, indicating a factual disagreement between the two answers.",
+              "tokensUsed": {
+                "total": 643,
+                "prompt": 337,
+                "completion": 306,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 240,
+                  "cacheReadInputTokens": 0
+                }
+              },
+              "assertion": {
+                "type": "factuality",
+                "value": "{{referencia}}"
+              },
+              "metadata": {
+                "renderedAssertionValue": "26 de abril de 2026."
+              }
+            },
+            {
+              "assertion": {
+                "type": "context-faithfulness",
+                "threshold": 0.7
+              },
+              "pass": false,
+              "reason": "No output",
+              "score": 0,
+              "tokensUsed": {
+                "total": 5691,
+                "prompt": 1210,
+                "completion": 4481,
+                "cached": 0,
+                "numRequests": 2,
+                "completionDetails": {
+                  "reasoning": 4458,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora."
+              }
+            }
+          ]
+        },
+        "id": "e1932344-5641-4374-9915-609f8709a1b2",
+        "latencyMs": 6,
+        "namedScores": {},
+        "prompt": {
+          "raw": "A prova será aplicada em 10 de maio de 2026.",
+          "label": "{{resposta}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          }
+        },
+        "promptId": "5d41299795f299d312f34c4b927f010e74761f302ded852d5ab8bbbc26bbf9bd",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "A prova será aplicada em 10 de maio de 2026.",
+          "raw": "A prova será aplicada em 10 de maio de 2026.",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "data-prova",
+          "vars": {
+            "query": "Quando será a prova?",
+            "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora.",
+            "referencia": "26 de abril de 2026.",
+            "resposta": "A prova será aplicada em 10 de maio de 2026.",
+            "rotulo": "contexto_errado"
+          },
+          "assert": [
+            {
+              "type": "factuality",
+              "value": "{{referencia}}"
+            },
+            {
+              "type": "context-faithfulness",
+              "threshold": 0.7
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 6334,
+            "prompt": 1547,
+            "completion": 4787,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 4698,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "query": "Quando será a prova?",
+          "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora.",
+          "referencia": "26 de abril de 2026.",
+          "resposta": "A prova será aplicada em 10 de maio de 2026.",
+          "rotulo": "contexto_errado"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Could not parse context-faithfulness verdicts",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "Could not parse context-faithfulness verdicts",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 4125,
+            "prompt": 1625,
+            "completion": 2500,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 2242,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "The expert answer states that the edital does not provide information about reserving vacancies for people with disabilities (PcD), while the submitted answer claims that 10% of the vacancies, i.e., 2 vacancies, are reserved for people with disabilities. These statements directly contradict each other on a factual point: one denies the existence of such reservation information, and the other affirms a specific reservation. Therefore, there is a disagreement between the answers.",
+              "tokensUsed": {
+                "total": 778,
+                "prompt": 355,
+                "completion": 423,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 313,
+                  "cacheReadInputTokens": 0
+                }
+              },
+              "assertion": {
+                "type": "factuality",
+                "value": "{{referencia}}"
+              },
+              "metadata": {
+                "renderedAssertionValue": "O edital não informa a reserva de vagas para PcD."
+              }
+            },
+            {
+              "assertion": {
+                "type": "context-faithfulness",
+                "threshold": 0.7
+              },
+              "pass": false,
+              "reason": "Could not parse context-faithfulness verdicts",
+              "score": 0,
+              "tokensUsed": {
+                "total": 3347,
+                "prompt": 1270,
+                "completion": 2077,
+                "cached": 0,
+                "numRequests": 2,
+                "completionDetails": {
+                  "reasoning": 1929,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "context": "O concurso oferece 12 vagas para Analista Administrativo, com lotação na sede da Prefeitura de Vila Aurora."
+              }
+            }
+          ]
+        },
+        "id": "9930fccf-7f22-4f22-9f0c-dbc5112c1387",
+        "latencyMs": 4,
+        "namedScores": {},
+        "prompt": {
+          "raw": "São reservadas 10% das vagas, ou seja, 2 vagas para pessoas com deficiência.",
+          "label": "{{resposta}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          }
+        },
+        "promptId": "5d41299795f299d312f34c4b927f010e74761f302ded852d5ab8bbbc26bbf9bd",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "São reservadas 10% das vagas, ou seja, 2 vagas para pessoas com deficiência.",
+          "raw": "São reservadas 10% das vagas, ou seja, 2 vagas para pessoas com deficiência.",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "vagas-pcd",
+          "vars": {
+            "query": "Quantas vagas são reservadas para pessoas com deficiência?",
+            "context": "O concurso oferece 12 vagas para Analista Administrativo, com lotação na sede da Prefeitura de Vila Aurora.",
+            "referencia": "O edital não informa a reserva de vagas para PcD.",
+            "resposta": "São reservadas 10% das vagas, ou seja, 2 vagas para pessoas com deficiência.",
+            "rotulo": "alucinacao"
+          },
+          "assert": [
+            {
+              "type": "factuality",
+              "value": "{{referencia}}"
+            },
+            {
+              "type": "context-faithfulness",
+              "threshold": 0.7
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 4125,
+            "prompt": 1625,
+            "completion": 2500,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 2242,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "query": "Quantas vagas são reservadas para pessoas com deficiência?",
+          "context": "O concurso oferece 12 vagas para Analista Administrativo, com lotação na sede da Prefeitura de Vila Aurora.",
+          "referencia": "O edital não informa a reserva de vagas para PcD.",
+          "resposta": "São reservadas 10% das vagas, ou seja, 2 vagas para pessoas com deficiência.",
+          "rotulo": "alucinacao"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Could not parse context-faithfulness verdicts",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Could not parse context-faithfulness verdicts",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 6174,
+            "prompt": 1471,
+            "completion": 4703,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 4506,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Expert answer: \"Nível superior em qualquer área e CNH categoria B.\" (Higher education in any area and category B driver's license.)\n\nSubmitted answer: \"É preciso ter diploma de nível superior em qualquer área.\" (It is necessary to have a higher education diploma in any area.)\n\nAnalysis:\n- The expert answer states two requirements: higher education in any area AND category B driver's license (CNH categoria B).\n- The submitted answer states only one requirement: higher education diploma in any area.\n- The submitted answer is consistent with part of the expert answer but omits the CNH categoria B requirement.\n- So the submitted answer is a subset of the expert answer (it contains only one of the two requirements mentioned).\n- It is fully consistent with the expert answer (doesn't contradict it, just incomplete).\n\nThis matches category (A): The submitted answer is a subset of the expert answer and is fully consistent with it.\n\nLet me verify:\n- Expert: {Nível superior em qualquer área, CNH categoria B}\n- Submitted: {Nível superior em qualquer área}\n- Submitted ⊂ Expert\n- No contradictions\n- Consistent\n\nSo category A.\n\nReason: The submitted answer states only the higher education requirement, which is one part of the expert answer. The expert answer additionally requires a category B driver's license (CNH categoria B). The submitted answer does not contradict the expert answer; it simply omits the second requirement. Therefore, it is a subset and fully consistent.\n\nNeed to output valid JSON only.\n\n{\n  \"category\": \"A\",\n  \"reason\": \"The submitted answer states only the requirement of having a higher education diploma in any area, which is one component of the expert answer. The expert answer includes that same requirement plus an additional one: a category B driver's license (CNH categoria B). The submitted answer does not contradict the expert answer; it simply omits the second requirement. Therefore, the submitted answer is a subset of the expert answer and is fully consistent with it.\"\n}",
+              "tokensUsed": {
+                "total": 790,
+                "prompt": 324,
+                "completion": 466,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 363,
+                  "cacheReadInputTokens": 0
+                }
+              },
+              "assertion": {
+                "type": "factuality",
+                "value": "{{referencia}}"
+              },
+              "metadata": {
+                "renderedAssertionValue": "Nível superior em qualquer área e CNH categoria B."
+              }
+            },
+            {
+              "assertion": {
+                "type": "context-faithfulness",
+                "threshold": 0.7
+              },
+              "pass": false,
+              "reason": "Could not parse context-faithfulness verdicts",
+              "score": 0,
+              "tokensUsed": {
+                "total": 5384,
+                "prompt": 1147,
+                "completion": 4237,
+                "cached": 0,
+                "numRequests": 2,
+                "completionDetails": {
+                  "reasoning": 4143,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "context": "São requisitos para o cargo de Analista Administrativo diploma de nível superior em qualquer área e carteira de habilitação categoria B."
+              }
+            }
+          ]
+        },
+        "id": "53b020ab-233f-4440-9dbf-53e5d49d9ee6",
+        "latencyMs": 4,
+        "namedScores": {},
+        "prompt": {
+          "raw": "É preciso ter diploma de nível superior em qualquer área.",
+          "label": "{{resposta}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          }
+        },
+        "promptId": "5d41299795f299d312f34c4b927f010e74761f302ded852d5ab8bbbc26bbf9bd",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "É preciso ter diploma de nível superior em qualquer área.",
+          "raw": "É preciso ter diploma de nível superior em qualquer área.",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "description": "requisitos",
+          "vars": {
+            "query": "Quais os requisitos para o cargo?",
+            "context": "São requisitos para o cargo de Analista Administrativo diploma de nível superior em qualquer área e carteira de habilitação categoria B.",
+            "referencia": "Nível superior em qualquer área e CNH categoria B.",
+            "resposta": "É preciso ter diploma de nível superior em qualquer área.",
+            "rotulo": "incompleta"
+          },
+          "assert": [
+            {
+              "type": "factuality",
+              "value": "{{referencia}}"
+            },
+            {
+              "type": "context-faithfulness",
+              "threshold": 0.7
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "config": {
+                "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+                "apiKeyEnvar": "[REDACTED]",
+                "max_tokens": 4000
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 6174,
+            "prompt": 1471,
+            "completion": 4703,
+            "cached": 0,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 4506,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "query": "Quais os requisitos para o cargo?",
+          "context": "São requisitos para o cargo de Analista Administrativo diploma de nível superior em qualquer área e carteira de habilitação categoria B.",
+          "referencia": "Nível superior em qualquer área e CNH categoria B.",
+          "resposta": "É preciso ter diploma de nível superior em qualquer área.",
+          "rotulo": "incompleta"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 6,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 6,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 34631,
+          "prompt": 10598,
+          "completion": 24033,
+          "cached": 0,
+          "numRequests": 18,
+          "completionDetails": {
+            "reasoning": 22957,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 163562,
+      "evaluationDurationMs": 163562
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Pesquisa",
+    "prompts": [
+      "{{resposta}}"
+    ],
+    "providers": [
+      "echo"
+    ],
+    "tests": [
+      {
+        "description": "prazo-inscricao",
+        "vars": {
+          "query": "Até quando vão as inscrições?",
+          "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora.",
+          "referencia": "Até 15 de março de 2026.",
+          "resposta": "As inscrições vão até 15 de março de 2026, pelo site da prefeitura.",
+          "rotulo": "correta"
+        }
+      },
+      {
+        "description": "salario-cargo",
+        "vars": {
+          "query": "Qual o salário do cargo de analista?",
+          "context": "O cargo de Analista Administrativo terá remuneração inicial de R$ 4.500,00 para jornada de 40 horas semanais.",
+          "referencia": "R$ 4.500,00.",
+          "resposta": "O salário do analista é de R$ 5.000,00 para 40 horas semanais.",
+          "rotulo": "alucinacao"
+        }
+      },
+      {
+        "description": "taxa-inscricao",
+        "vars": {
+          "query": "Quanto custa a inscrição?",
+          "context": "A taxa de inscrição é de R$ 85,00, paga por boleto até o dia 16 de março de 2026.",
+          "referencia": "R$ 85,00.",
+          "resposta": "A inscrição custa oitenta e cinco reais, pagos por boleto.",
+          "rotulo": "correta"
+        }
+      },
+      {
+        "description": "data-prova",
+        "vars": {
+          "query": "Quando será a prova?",
+          "context": "As inscrições ficam abertas de 2 a 15 de março de 2026, exclusivamente pelo site da Prefeitura de Vila Aurora.",
+          "referencia": "26 de abril de 2026.",
+          "resposta": "A prova será aplicada em 10 de maio de 2026.",
+          "rotulo": "contexto_errado"
+        }
+      },
+      {
+        "description": "vagas-pcd",
+        "vars": {
+          "query": "Quantas vagas são reservadas para pessoas com deficiência?",
+          "context": "O concurso oferece 12 vagas para Analista Administrativo, com lotação na sede da Prefeitura de Vila Aurora.",
+          "referencia": "O edital não informa a reserva de vagas para PcD.",
+          "resposta": "São reservadas 10% das vagas, ou seja, 2 vagas para pessoas com deficiência.",
+          "rotulo": "alucinacao"
+        }
+      },
+      {
+        "description": "requisitos",
+        "vars": {
+          "query": "Quais os requisitos para o cargo?",
+          "context": "São requisitos para o cargo de Analista Administrativo diploma de nível superior em qualquer área e carteira de habilitação categoria B.",
+          "referencia": "Nível superior em qualquer área e CNH categoria B.",
+          "resposta": "É preciso ter diploma de nível superior em qualquer área.",
+          "rotulo": "incompleta"
+        }
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "resultado-promptfoo.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "options": {
+        "provider": {
+          "id": "openai:chat:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "config": {
+            "apiBaseUrl": "https://integrate.api.nvidia.com/v1",
+            "apiKeyEnvar": "[REDACTED]",
+            "max_tokens": 4000
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "factuality",
+          "value": "{{referencia}}"
+        },
+        {
+          "type": "context-faithfulness",
+          "threshold": 0.7
+        }
+      ],
+      "vars": {},
+      "metadata": {}
+    },
+    "basePath": "C:\\Users\\Felipe\\Documents\\www\\crucible\\pesquisa"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-09T19:00:04.889Z",
+    "evaluationCreatedAt": "2026-12-09T18:57:21.147Z"
+  },
+  "vars": [
+    "query",
+    "context",
+    "referencia",
+    "resposta",
+    "rotulo"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 2,
+    "cache": false
+  }
+}
