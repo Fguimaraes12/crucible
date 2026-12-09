@@ -2,3 +2,4 @@ graphify-out/
 .venv/
 *.log
 .crucible/
+__pycache__/
