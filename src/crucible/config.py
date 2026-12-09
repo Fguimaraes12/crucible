@@ -1,0 +1,62 @@
+"""Leitura e validação do arquivo de casos (casos.yaml)."""
+import os
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, ValidationError
+
+
+class ErroConfig(Exception):
+    pass
+
+
+class Alvo(BaseModel):
+    url: str
+    corpo: dict
+    resposta: str
+    contexto: str | None = None
+    timeout: float = 60
+
+
+class JuizConfig(BaseModel):
+    modelo: str
+    url: str
+    chave_env: str
+    max_tokens: int = 4000
+    timeout: float = 180
+
+
+class Caso(BaseModel):
+    id: str
+    pergunta: str
+    referencia: str
+    contem: list[str] = []
+    rotulo: str | None = None
+
+
+class Config(BaseModel):
+    alvo: Alvo
+    juiz: JuizConfig
+    casos: list[Caso]
+
+
+def carregar(caminho: Path) -> Config:
+    try:
+        dados = yaml.safe_load(Path(caminho).read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as e:
+        raise ErroConfig(f"não foi possível ler {caminho}: {e}") from e
+    if not isinstance(dados, dict):
+        raise ErroConfig(f"{caminho}: o arquivo deve conter alvo, juiz e casos")
+    try:
+        cfg = Config.model_validate(dados)
+    except ValidationError as e:
+        campos = "; ".join(f"{'.'.join(map(str, err['loc']))}: {err['msg']}" for err in e.errors())
+        raise ErroConfig(f"{caminho}: configuração inválida — {campos}") from e
+    if not cfg.casos:
+        raise ErroConfig(f"{caminho}: nenhum caso definido")
+    ids = [c.id for c in cfg.casos]
+    if repetidos := sorted({i for i in ids if ids.count(i) > 1}):
+        raise ErroConfig(f"{caminho}: id duplicado: {', '.join(repetidos)}")
+    if not os.environ.get(cfg.juiz.chave_env):
+        raise ErroConfig(f"variável de ambiente {cfg.juiz.chave_env} (chave do juiz) não está definida")
+    return cfg
