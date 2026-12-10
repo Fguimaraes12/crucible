@@ -39,6 +39,7 @@ class Execucao(BaseModel):
     hash_casos: str
     modelo_juiz: str
     casos: list[ResultadoCaso]
+    id_execucao: str = ""  # vai no corpo via {{id_execucao}}: separa o histórico de chat entre execuções
     interrompida: bool = False  # Ctrl+C: casos concluídos até ali foram preservados
 
 
@@ -46,7 +47,8 @@ def hash_arquivo(caminho: Path) -> str:
     return hashlib.sha256(Path(caminho).read_bytes()).hexdigest()[:12]
 
 
-def executar(cfg: Config, chamar: Callable[[str], RespostaAlvo], hash_casos: str, juiz=None) -> Execucao:
+def executar(cfg: Config, chamar: Callable[[str], RespostaAlvo], hash_casos: str, juiz=None,
+             id_execucao: str = "") -> Execucao:
     resultados, interrompida = [], False
     try:
         for caso in cfg.casos:
@@ -54,7 +56,8 @@ def executar(cfg: Config, chamar: Callable[[str], RespostaAlvo], hash_casos: str
     except KeyboardInterrupt:
         interrompida = True
     return Execucao(versao=__version__, data=datetime.now().isoformat(timespec="seconds"),
-                    hash_casos=hash_casos, modelo_juiz=cfg.juiz.modelo, casos=resultados, interrompida=interrompida)
+                    hash_casos=hash_casos, modelo_juiz=cfg.juiz.modelo, casos=resultados, interrompida=interrompida,
+                    id_execucao=id_execucao)
 
 
 def _avaliar_caso(caso, chamar, juiz) -> ResultadoCaso:

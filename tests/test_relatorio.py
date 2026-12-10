@@ -60,3 +60,12 @@ def test_motivo_mostra_trecho_proibido():
     ex = execucao_com_estados({"x": "reprovado"})
     ex.casos[0].nao_contem_presentes = ["<think>"]
     assert "contém o que não devia: <think>" in formatar_execucao(ex)
+
+
+def test_variacao_de_tokens_menor_que_meio_por_cento_e_zero():
+    saida = comparar(execucao_com_estados({"x": "aprovado"}, tokens=1000), execucao_com_estados({"x": "aprovado"}, tokens=998))
+    assert "tokens do juiz 0%" in saida
+
+
+def test_coluna_app_mostra_segundos():
+    assert "0.1s" in formatar_execucao(execucao_com_estados({"x": "aprovado"}))

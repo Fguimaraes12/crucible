@@ -152,3 +152,7 @@ def test_nao_contem_presente_reprova():
     cfg = config(Caso(id="c1", pergunta="p1", referencia="r", nao_contem=["<think>"]))
     ex = executar(cfg, lambda p: RespostaAlvo("<think>x</think>R$ 4.500", None, 0.1), "abc")
     assert ex.casos[0].estado == "reprovado" and ex.casos[0].nao_contem_presentes == ["<think>"]
+
+
+def test_execucao_guarda_id(cfg_dois_casos, chamar_ok):
+    assert executar(cfg_dois_casos, chamar_ok, "abc", id_execucao="x1").id_execucao == "x1"

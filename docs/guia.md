@@ -41,6 +41,12 @@ alvo:
   timeout: 60                     # segundos por pergunta
 ```
 
+**Chatbot que guarda histórico de conversa** (ex.: AnythingLLM): sem isolamento, cada pergunta "lembra" das anteriores, e o histórico pode esconder falhas da busca. Use `{{id_execucao}}`, um id novo a cada `crucible run`, no campo de sessão da API. Combinado com a pergunta, cada caso ganha a sua sessão:
+
+```yaml
+  corpo: { message: "{{pergunta}}", sessionId: "{{id_execucao}} {{pergunta}}" }
+```
+
 **Trechos como lista de objetos** (ex.: `"sources": [{"text": "...", "score": 0.8}]`): use `lista[].campo` para pegar o campo de cada item:
 
 ```yaml

@@ -18,13 +18,15 @@ class RespostaAlvo:
     segundos: float
 
 
-def preencher(corpo, pergunta: str):
+def preencher(corpo, valores: dict[str, str]):
+    """Troca {{nome}} por valores[nome] em todos os textos do corpo."""
     if isinstance(corpo, dict):
-        return {k: preencher(v, pergunta) for k, v in corpo.items()}
+        return {k: preencher(v, valores) for k, v in corpo.items()}
     if isinstance(corpo, list):
-        return [preencher(v, pergunta) for v in corpo]
+        return [preencher(v, valores) for v in corpo]
     if isinstance(corpo, str):
-        return corpo.replace("{{pergunta}}", pergunta)
+        for nome, valor in valores.items():
+            corpo = corpo.replace(f"{{{{{nome}}}}}", valor)
     return corpo
 
 
@@ -43,10 +45,10 @@ def extrair(dados, caminho: str):
     return dados
 
 
-def chamar(alvo: Alvo, pergunta: str, cliente: httpx.Client) -> RespostaAlvo:
+def chamar(alvo: Alvo, pergunta: str, cliente: httpx.Client, id_execucao: str = "") -> RespostaAlvo:
     inicio = time.perf_counter()
     try:
-        r = cliente.post(alvo.url, json=preencher(alvo.corpo, pergunta), headers=alvo.cabecalhos,
+        r = cliente.post(alvo.url, json=preencher(alvo.corpo, {"pergunta": pergunta, "id_execucao": id_execucao}), headers=alvo.cabecalhos,
                          timeout=alvo.timeout)
     except (httpx.HTTPError, httpx.InvalidURL) as e:  # InvalidURL não herda de HTTPError
         raise ErroAlvo(f"falha na requisição: {type(e).__name__}: {e}") from e

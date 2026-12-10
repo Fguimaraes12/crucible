@@ -1,3 +1,5 @@
+import json
+
 import httpx
 import pytest
 
@@ -24,7 +26,19 @@ def cliente_com_status():
 
 
 def test_preenche_corpo_aninhado():
-    assert preencher({"a": {"b": "Q: {{pergunta}}"}, "n": 1}, "oi") == {"a": {"b": "Q: oi"}, "n": 1}
+    assert preencher({"a": {"b": "Q: {{pergunta}}"}, "n": 1}, {"pergunta": "oi"}) == {"a": {"b": "Q: oi"}, "n": 1}
+
+
+def test_envia_id_execucao_no_corpo():
+    enviado = {}
+
+    def responder(req):
+        enviado.update(json.loads(req.content))
+        return httpx.Response(200, json={"answer": "ok"})
+    a = Alvo(url="http://app/chat", corpo={"message": "{{pergunta}}", "sessionId": "{{id_execucao}} {{pergunta}}"},
+             resposta="answer")
+    chamar(a, "oi", httpx.Client(transport=httpx.MockTransport(responder)), id_execucao="abc123")
+    assert enviado == {"message": "oi", "sessionId": "abc123 oi"}
 
 
 def test_extrai_resposta_e_contexto(cliente_que_responde):

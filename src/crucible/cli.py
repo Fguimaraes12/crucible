@@ -1,6 +1,7 @@
 """Linha de comando: crucible run | compare."""
 import argparse
 import sys
+import uuid
 from functools import partial
 from pathlib import Path
 
@@ -23,7 +24,9 @@ def _run(args) -> int:
         return 2
     try:
         with httpx.Client() as cliente:
-            ex = executar(cfg, partial(alvo.chamar, cfg.alvo, cliente=cliente), hash_arquivo(args.casos), Juiz(cfg.juiz))
+            id_execucao = uuid.uuid4().hex[:12]
+            ex = executar(cfg, partial(alvo.chamar, cfg.alvo, cliente=cliente, id_execucao=id_execucao),
+                          hash_arquivo(args.casos), Juiz(cfg.juiz), id_execucao=id_execucao)
     except ErroJuizFatal as e:
         print(f"erro: {e}", file=sys.stderr)
         return 2

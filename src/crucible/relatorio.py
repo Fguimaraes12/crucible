@@ -62,7 +62,8 @@ def comparar(anterior: Execucao, atual: Execucao) -> str:
     tokens_antes = sum(c.tokens_juiz for c in anterior.casos)
     if tokens_antes:
         variacao = (sum(c.tokens_juiz for c in atual.casos) - tokens_antes) / tokens_antes
-        rodape += f" · tokens do juiz {variacao:+.0%}".replace("-", "−")
+        pct = round(variacao * 100)
+        rodape += f" · tokens do juiz {f'{pct:+d}%'.replace('-', '−') if pct else '0%'}"
     linhas.append(rodape)
     return "\n".join(linhas)
 
@@ -86,7 +87,7 @@ def formatar_execucao(ex: Execucao) -> str:
         correcao = ICONE_CORRECAO[c.correcao.categoria] if c.correcao else "—"
         contem = "❌" if c.contem_faltando or c.nao_contem_presentes else "✅"
         linhas.append(f"{c.id:<{largura}}{correcao:<16}{_fidelidade(c):<26}{contem:<10}"
-                      f"{c.segundos_app:<8.1f}{c.segundos_juiz:.0f}s")
+                      f"{f'{c.segundos_app:.1f}s':<8}{c.segundos_juiz:.0f}s")
 
     reprovados = [c for c in ex.casos if c.estado == "reprovado"]
     if reprovados:
