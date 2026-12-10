@@ -61,3 +61,25 @@ def test_campo_faltando(tmp_path):
     p.write_text("casos: []", encoding="utf-8")
     with pytest.raises(ErroConfig, match="alvo"):
         carregar(p)
+
+
+def yaml_com_cabecalho(tmp_path, valor):
+    p = tmp_path / "casos.yaml"
+    texto = YAML.format(segundo_id="data-prova").replace(
+        "  contexto: sources\n", f'  contexto: sources\n  cabecalhos: {{Authorization: "{valor}"}}\n')
+    p.write_text(texto, encoding="utf-8")
+    return p
+
+
+def test_cabecalho_le_variavel_de_ambiente(tmp_path, monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "x")
+    monkeypatch.setenv("CHAVE_DO_APP", "segredo")
+    cfg = carregar(yaml_com_cabecalho(tmp_path, "Bearer ${CHAVE_DO_APP}"))
+    assert cfg.alvo.cabecalhos == {"Authorization": "Bearer segredo"}
+
+
+def test_cabecalho_com_variavel_ausente_da_erro(tmp_path, monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "x")
+    monkeypatch.delenv("CHAVE_DO_APP", raising=False)
+    with pytest.raises(ErroConfig, match="CHAVE_DO_APP"):
+        carregar(yaml_com_cabecalho(tmp_path, "Bearer ${CHAVE_DO_APP}"))

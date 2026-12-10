@@ -29,6 +29,13 @@ def preencher(corpo, pergunta: str):
 
 
 def extrair(dados, caminho: str):
+    """Caminho com pontos (data.reply); `lista[].campo` pega o campo de cada item da lista."""
+    if "[]." in caminho:
+        antes, depois = caminho.split("[].", 1)
+        lista = extrair(dados, antes)
+        if not isinstance(lista, list):
+            raise KeyError(caminho)
+        return [extrair(item, depois) for item in lista]
     for parte in caminho.split("."):
         if not isinstance(dados, dict) or parte not in dados:
             raise KeyError(caminho)
@@ -39,7 +46,8 @@ def extrair(dados, caminho: str):
 def chamar(alvo: Alvo, pergunta: str, cliente: httpx.Client) -> RespostaAlvo:
     inicio = time.perf_counter()
     try:
-        r = cliente.post(alvo.url, json=preencher(alvo.corpo, pergunta), timeout=alvo.timeout)
+        r = cliente.post(alvo.url, json=preencher(alvo.corpo, pergunta), headers=alvo.cabecalhos,
+                         timeout=alvo.timeout)
     except (httpx.HTTPError, httpx.InvalidURL) as e:  # InvalidURL não herda de HTTPError
         raise ErroAlvo(f"falha na requisição: {type(e).__name__}: {e}") from e
     segundos = time.perf_counter() - inicio

@@ -1,5 +1,6 @@
 """Leitura e validação do arquivo de casos (casos.yaml)."""
 import os
+import re
 from pathlib import Path
 
 import yaml
@@ -16,6 +17,7 @@ class Alvo(BaseModel):
     resposta: str
     contexto: str | None = None
     timeout: float = 60
+    cabecalhos: dict[str, str] = {}  # ${VAR} é lido do ambiente, para chaves não ficarem no arquivo
 
 
 class JuizConfig(BaseModel):
@@ -59,4 +61,9 @@ def carregar(caminho: Path) -> Config:
         raise ErroConfig(f"{caminho}: id duplicado: {', '.join(repetidos)}")
     if not os.environ.get(cfg.juiz.chave_env):
         raise ErroConfig(f"variável de ambiente {cfg.juiz.chave_env} (chave do juiz) não está definida")
+    for nome, valor in cfg.alvo.cabecalhos.items():
+        for var in re.findall(r"\$\{(\w+)\}", valor):
+            if var not in os.environ:
+                raise ErroConfig(f"variável de ambiente {var} (cabeçalho {nome} do alvo) não está definida")
+        cfg.alvo.cabecalhos[nome] = re.sub(r"\$\{(\w+)\}", lambda m: os.environ[m[1]], valor)
     return cfg

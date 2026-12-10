@@ -10,9 +10,8 @@ Passo a passo para avaliar um chatbot com RAG que **não é** o exemplo do repos
 
 **Ainda não suportado na v0.1** (se te bloquear, registre no feedback):
 
-- cabeçalhos HTTP (ex.: `Authorization`), GET, streaming e conversas com várias mensagens;
-- trechos como **lista de objetos** (`[{"text": ..., "source": ...}]`): isso vira `erro_app`. A saída por enquanto é expor também uma lista só com os textos;
-- índices de lista no caminho dos campos (`data.items.0.text`). Só funciona caminho por chaves de objeto, como `data.reply`.
+- GET, streaming e conversas com várias mensagens;
+- índices numéricos no caminho dos campos (`data.items.0.text`). Use chaves de objeto (`data.reply`) e, para listas de objetos, `lista[].campo`.
 
 ## 2. Mapeie a API no `alvo`
 
@@ -40,6 +39,19 @@ alvo:
   resposta: data.reply            # caminho até o texto da resposta
   contexto: data.chunks           # caminho até os trechos (apague a linha se não houver)
   timeout: 60                     # segundos por pergunta
+```
+
+**Trechos como lista de objetos** (ex.: `"sources": [{"text": "...", "score": 0.8}]`): use `lista[].campo` para pegar o campo de cada item:
+
+```yaml
+  contexto: sources[].text
+```
+
+**API com autenticação:** use `cabecalhos`. Escreva `${NOME}` para ler o valor de uma variável de ambiente, assim a chave não fica no arquivo (se a variável não existir, o Crucible avisa antes de começar):
+
+```yaml
+  cabecalhos:
+    Authorization: "Bearer ${MINHA_CHAVE}"
 ```
 
 ## 3. Escolha o juiz

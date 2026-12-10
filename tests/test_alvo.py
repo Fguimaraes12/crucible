@@ -52,3 +52,25 @@ def test_url_malformada_vira_erro_alvo(cliente_que_responde):
     a = Alvo(url="http://[::1", corpo={}, resposta="answer")
     with pytest.raises(ErroAlvo, match="requisição"):
         chamar(a, "p", cliente_que_responde({}))
+
+
+def test_envia_cabecalhos():
+    recebidos = {}
+
+    def responder(req):
+        recebidos.update(req.headers)
+        return httpx.Response(200, json={"answer": "ok"})
+    a = Alvo(url="http://app/chat", corpo={}, resposta="answer", cabecalhos={"Authorization": "Bearer k"})
+    chamar(a, "x", httpx.Client(transport=httpx.MockTransport(responder)))
+    assert recebidos["authorization"] == "Bearer k"
+
+
+def test_contexto_em_lista_de_objetos(cliente_que_responde):
+    dados = {"answer": "ok", "sources": [{"text": "t1", "score": 0.9}, {"text": "t2"}]}
+    assert chamar(alvo(contexto="sources[].text"), "x", cliente_que_responde(dados)).contexto == ["t1", "t2"]
+
+
+def test_item_sem_o_campo_vira_erro_alvo(cliente_que_responde):
+    dados = {"answer": "ok", "sources": [{"text": "t1"}, {"titulo": "sem texto"}]}
+    with pytest.raises(ErroAlvo, match=r"sources\[\]\.text"):
+        chamar(alvo(contexto="sources[].text"), "x", cliente_que_responde(dados))
