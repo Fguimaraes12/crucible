@@ -47,6 +47,12 @@ alvo:
   corpo: { message: "{{pergunta}}", sessionId: "{{id_execucao}} {{pergunta}}" }
 ```
 
+**Modelos de raciocínio** (Nemotron, DeepSeek-R1, Qwen etc.): o bloco `<think>...</think>` é tirado da resposta antes de avaliar. A correção, a fidelidade e o `contem`/`nao_contem` olham só a resposta final; o raciocínio fica no relatório, num bloco à parte. Se o seu modelo usa outra marcação, troque a expressão regular; `null` desliga:
+
+```yaml
+  pensamento: "<reasoning>.*?</reasoning>"
+```
+
 **Trechos como lista de objetos** (ex.: `"sources": [{"text": "...", "score": 0.8}]`): use `lista[].campo` para pegar o campo de cada item:
 
 ```yaml
@@ -83,7 +89,7 @@ casos:
     pergunta: Até quando posso me inscrever?
     referencia: Até 15 de março de 2026.    # a resposta certa, curta e completa
     contem: ["15 de março"]                 # opcional: textos que TÊM de aparecer (sem diferenciar maiúsculas)
-    nao_contem: ["<think>"]                 # opcional: textos que NÃO podem aparecer (ex.: raciocínio vazado)
+    nao_contem: ["R$ 58"]                   # opcional: textos que NÃO podem aparecer (ex.: um valor errado conhecido)
     rotulo: correta                         # opcional: sua opinião sobre a resposta atual (ver §6)
 ```
 
@@ -92,7 +98,7 @@ Dicas:
 - **Comece com 10 a 20 perguntas reais**, que usuários fazem ou fariam.
 - Inclua perguntas **sem resposta na base**, com a `referencia` dizendo isso (ex.: "A base não informa."). Elas pegam chatbots que inventam.
 - A `referencia` define o que é "completo": se ela tem dois itens e a resposta traz um, o caso sai como `incompleta`.
-- Use `contem` para valores exatos (datas, preços, códigos) e `nao_contem` para o que nunca deve aparecer: raciocínio do modelo (`<think>`), marcações internas, um valor errado conhecido. Os dois são determinísticos e não gastam juiz.
+- Use `contem` para valores exatos (datas, preços, códigos) e `nao_contem` para o que nunca deve aparecer: marcações internas, um valor errado conhecido, "como modelo de linguagem". Os dois são determinísticos e não gastam juiz.
 
 ## 5. Rode e leia o resultado
 

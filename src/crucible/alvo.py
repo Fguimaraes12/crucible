@@ -1,4 +1,5 @@
 """Chamada HTTP ao chatbot avaliado e extração da resposta e do contexto."""
+import re
 import time
 from dataclasses import dataclass
 
@@ -16,6 +17,7 @@ class RespostaAlvo:
     texto: str
     contexto: list[str] | None
     segundos: float
+    pensamento: str | None = None  # raciocínio do modelo, separado da resposta
 
 
 def preencher(corpo, valores: dict[str, str]):
@@ -80,4 +82,8 @@ def chamar(alvo: Alvo, pergunta: str, cliente: httpx.Client, id_execucao: str = 
             if isinstance(contexto, list):
                 tipo = f"lista de {', '.join(sorted({type(t).__name__ for t in contexto}))}"
             raise ErroAlvo(f"campo '{alvo.contexto}' deveria ser uma lista de textos, veio {tipo}: {contexto!r:.100}")
-    return RespostaAlvo(texto=texto, contexto=contexto, segundos=segundos)
+    pensamento = None
+    if alvo.pensamento and (blocos := [m.group(0) for m in re.finditer(alvo.pensamento, texto, re.S)]):
+        pensamento = "\n".join(blocos)
+        texto = re.sub(alvo.pensamento, "", texto, flags=re.S).strip()
+    return RespostaAlvo(texto=texto, contexto=contexto, segundos=segundos, pensamento=pensamento)

@@ -88,3 +88,16 @@ def test_item_sem_o_campo_vira_erro_alvo(cliente_que_responde):
     dados = {"answer": "ok", "sources": [{"text": "t1"}, {"titulo": "sem texto"}]}
     with pytest.raises(ErroAlvo, match=r"sources\[\]\.text"):
         chamar(alvo(contexto="sources[].text"), "x", cliente_que_responde(dados))
+
+
+def test_raciocinio_think_sai_da_resposta_e_fica_guardado(cliente_que_responde):
+    dados = {"answer": "<think>The user asks...\nso R$ 85.</think>A taxa é de R$ 85,00."}
+    r = chamar(alvo(), "x", cliente_que_responde(dados))
+    assert r.texto == "A taxa é de R$ 85,00."
+    assert r.pensamento == "<think>The user asks...\nso R$ 85.</think>"
+
+
+def test_remocao_do_raciocinio_pode_ser_desligada(cliente_que_responde):
+    a = Alvo(url="http://app/chat", corpo={}, resposta="answer", pensamento=None)
+    r = chamar(a, "x", cliente_que_responde({"answer": "<think>x</think>ok"}))
+    assert r.texto == "<think>x</think>ok" and r.pensamento is None

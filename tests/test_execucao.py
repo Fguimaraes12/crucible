@@ -160,3 +160,8 @@ def test_execucao_guarda_id(cfg_dois_casos, chamar_ok):
 
 def test_resultado_guarda_a_referencia(cfg_dois_casos, chamar_ok):
     assert executar(cfg_dois_casos, chamar_ok, "abc").casos[0].referencia == "R$ 4.500"
+
+
+def test_resultado_guarda_o_raciocinio_separado(cfg_dois_casos):
+    ex = executar(cfg_dois_casos, lambda p: RespostaAlvo("R$ 4.500", None, 0.1, pensamento="<think>x</think>"), "abc")
+    assert ex.casos[0].resposta == "R$ 4.500" and ex.casos[0].pensamento == "<think>x</think>"

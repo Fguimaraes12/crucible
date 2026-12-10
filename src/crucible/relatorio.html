@@ -124,7 +124,11 @@ function caso(c) {
       el("b", "", titulo), filhos(el("ul"), ...m.map(t => el("li", "", t)))));
   }
   filhos(corpo, campo("Pergunta", c.pergunta), c.referencia && campo("Referência (resposta esperada)", c.referencia));
-  if (c.resposta !== null) filhos(corpo, campo("Resposta do chatbot", resposta(c.resposta, c.nao_contem_presentes || [])));
+  if (c.resposta !== null) filhos(corpo, campo("Resposta do chatbot (avaliada)", resposta(c.resposta, c.nao_contem_presentes || [])));
+  if (c.pensamento) {
+    filhos(corpo, filhos(el("details", "trechos"), el("summary", "", "Raciocínio interno do modelo (removido da resposta, não avaliado)"),
+      el("div", "trecho texto", c.pensamento)));
+  }
 
   if (c.correcao) {
     filhos(corpo, campo("Correção", filhos(el("div"),

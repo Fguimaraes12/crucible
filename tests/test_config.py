@@ -83,3 +83,12 @@ def test_cabecalho_com_variavel_ausente_da_erro(tmp_path, monkeypatch):
     monkeypatch.delenv("CHAVE_DO_APP", raising=False)
     with pytest.raises(ErroConfig, match="CHAVE_DO_APP"):
         carregar(yaml_com_cabecalho(tmp_path, "Bearer ${CHAVE_DO_APP}"))
+
+
+def test_pensamento_com_regex_invalida_da_erro(tmp_path, monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "x")
+    p = tmp_path / "casos.yaml"
+    p.write_text(YAML.format(segundo_id="data-prova").replace("  contexto: sources\n", '  contexto: sources\n  pensamento: "<think>(.*"\n'),
+                 encoding="utf-8")
+    with pytest.raises(ErroConfig, match="pensamento"):
+        carregar(p)

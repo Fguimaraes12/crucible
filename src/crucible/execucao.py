@@ -24,6 +24,7 @@ class ResultadoCaso(BaseModel):
     estado: Estado
     erro: str | None
     resposta: str | None
+    pensamento: str | None = None  # raciocínio do modelo tirado da resposta; não é avaliado
     contexto: list[str] | None
     contem_faltando: list[str]
     nao_contem_presentes: list[str] = []  # padrão mantém legíveis execuções salvas antes deste campo
@@ -86,7 +87,7 @@ def _avaliar_caso(caso, chamar, juiz) -> ResultadoCaso:
                 and (fidelidade is None or fidelidade.aprovada))
     return ResultadoCaso(
         **base, estado="erro_juiz" if erro else "aprovado" if aprovado else "reprovado", erro=erro,
-        resposta=r.texto, contexto=r.contexto, contem_faltando=faltando,
+        resposta=r.texto, pensamento=r.pensamento, contexto=r.contexto, contem_faltando=faltando,
         nao_contem_presentes=proibidos, segundos_app=round(r.segundos, 2),
         correcao=correcao, fidelidade=fidelidade,
         tokens_juiz=juiz.tokens - tokens0 if juiz else 0,

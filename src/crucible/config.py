@@ -17,6 +17,7 @@ class Alvo(BaseModel):
     resposta: str
     contexto: str | None = None
     timeout: float = 60
+    pensamento: str | None = r"<think>.*?</think>"  # regex do raciocínio do modelo, tirado da resposta antes de avaliar
     cabecalhos: dict[str, str] = {}  # ${VAR} é lido do ambiente, para chaves não ficarem no arquivo
 
 
@@ -62,6 +63,11 @@ def carregar(caminho: Path) -> Config:
         raise ErroConfig(f"{caminho}: id duplicado: {', '.join(repetidos)}")
     if not os.environ.get(cfg.juiz.chave_env):
         raise ErroConfig(f"variável de ambiente {cfg.juiz.chave_env} (chave do juiz) não está definida")
+    if cfg.alvo.pensamento:
+        try:
+            re.compile(cfg.alvo.pensamento)
+        except re.error as e:
+            raise ErroConfig(f"{caminho}: alvo.pensamento não é uma expressão regular válida: {e}") from e
     for nome, valor in cfg.alvo.cabecalhos.items():
         for var in re.findall(r"\$\{(\w+)\}", valor):
             if var not in os.environ:
