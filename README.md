@@ -6,7 +6,7 @@
 
 Observatory runs a set of test cases against a chatbot's API, grades every answer and tells you — reproducibly — whether a change to your system made quality better or worse.
 
-![Observatory report: scoreboard, the reason each case failed and the judge's verdict on every claim](docs/img/relatorio.png)
+![Observatory report: a failed case with the reason it failed and a passed case, each with the judge's verdict on every claim](docs/img/relatorio.png)
 
 > **Status:** v0.3 ([changelog](CHANGELOG.md)). The tool's config keys, terminal output and report are in Portuguese, as are the detailed docs ([usage guide](docs/guia.md), [design](docs/design.md), [research](docs/pesquisa.md), [judge validation](docs/validacao-juiz.md)). Progress is tracked in [issues](../../issues) and [milestones](../../milestones).
 
