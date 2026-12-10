@@ -1,12 +1,12 @@
-# Como usar o Crucible no seu chatbot
+# Como usar o Observatory no seu chatbot
 
 Passo a passo para avaliar um chatbot com RAG que **não é** o exemplo do repositório. Leva uns 15 minutos para os primeiros casos.
 
 ## 1. O que o seu chatbot precisa ter
 
-- Uma rota **HTTP POST que recebe JSON e devolve JSON**, rodando onde o Crucible alcança (ex.: `http://localhost:8000/...`).
+- Uma rota **HTTP POST que recebe JSON e devolve JSON**, rodando onde o Observatory alcança (ex.: `http://localhost:8000/...`).
 - A resposta em texto num campo do JSON.
-- **Opcional, mas recomendado:** os trechos recuperados pela busca num campo da resposta, como **lista de textos** (ou um texto só). Sem eles, o Crucible avalia apenas a correção, e a fidelidade aparece como "— não avaliada".
+- **Opcional, mas recomendado:** os trechos recuperados pela busca num campo da resposta, como **lista de textos** (ou um texto só). Sem eles, o Observatory avalia apenas a correção, e a fidelidade aparece como "— não avaliada".
 
 **Ainda não suportado na v0.2** (se te bloquear, registre no feedback):
 
@@ -41,7 +41,7 @@ alvo:
   timeout: 60                     # segundos por pergunta
 ```
 
-**Chatbot que guarda histórico de conversa** (ex.: AnythingLLM): sem isolamento, cada pergunta "lembra" das anteriores, e o histórico pode esconder falhas da busca. Use `{{id_execucao}}`, um id novo a cada `crucible run`, no campo de sessão da API. Combinado com a pergunta, cada caso ganha a sua sessão:
+**Chatbot que guarda histórico de conversa** (ex.: AnythingLLM): sem isolamento, cada pergunta "lembra" das anteriores, e o histórico pode esconder falhas da busca. Use `{{id_execucao}}`, um id novo a cada `observatory run`, no campo de sessão da API. Combinado com a pergunta, cada caso ganha a sua sessão:
 
 ```yaml
   corpo: { message: "{{pergunta}}", sessionId: "{{id_execucao}} {{pergunta}}" }
@@ -59,7 +59,7 @@ alvo:
   contexto: sources[].text
 ```
 
-**API com autenticação:** use `cabecalhos`. Escreva `${NOME}` para ler o valor de uma variável de ambiente, assim a chave não fica no arquivo (se a variável não existir, o Crucible avisa antes de começar):
+**API com autenticação:** use `cabecalhos`. Escreva `${NOME}` para ler o valor de uma variável de ambiente, assim a chave não fica no arquivo (se a variável não existir, o Observatory avisa antes de começar):
 
 ```yaml
   cabecalhos:
@@ -103,7 +103,7 @@ Dicas:
 ## 5. Rode e leia o resultado
 
 ```bash
-uv run crucible run casos.yaml
+uv run observatory run casos.yaml
 ```
 
 ```
@@ -127,10 +127,10 @@ juiz (nvidia/nemotron-3.5-super-vl-120b-a12b): 4.800 tokens · 27s
 - **reprovado:** qualquer uma das três falhou. O motivo aparece em "motivos das reprovações".
 - **erro_app / erro_juiz:** a chamada falhou (app fora do ar, campo ausente, juiz fora do formato). **Erros não contam como reprovação.** A mensagem diz o que houve.
 
-Cada execução fica salva em `.crucible/execucoes/` (ou na pasta de `--saida`) em dois arquivos de mesmo nome:
+Cada execução fica salva em `.observatory/execucoes/` (ou na pasta de `--saida`) em dois arquivos de mesmo nome:
 
 - **`<data>.html`:** o relatório para ler. Abra no navegador: reprovados e erros primeiro, com o motivo, a resposta (com o texto proibido destacado), o veredito do juiz por afirmação e os trechos recuperados.
-- **`<data>.json`:** os dados completos, usados pelo `crucible compare`.
+- **`<data>.json`:** os dados completos, usados pelo `observatory compare`.
 
  Conte com uns 10 s e uns 1.500 tokens do juiz por caso. Ctrl+C interrompe e salva o que já foi avaliado.
 
@@ -139,7 +139,7 @@ Cada execução fica salva em `.crucible/execucoes/` (ou na pasta de `--saida`) 
 Mudou o prompt, o chunking ou o modelo do seu chatbot? Rode de novo e compare:
 
 ```bash
-uv run crucible compare .crucible/execucoes/<antes>.json .crucible/execucoes/<depois>.json
+uv run observatory compare .observatory/execucoes/<antes>.json .observatory/execucoes/<depois>.json
 ```
 
 ```

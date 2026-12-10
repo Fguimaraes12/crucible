@@ -1,6 +1,6 @@
 import pytest
 
-from crucible.config import ErroConfig, carregar
+from observatory_rag.config import ErroConfig, carregar
 
 YAML = """
 alvo:

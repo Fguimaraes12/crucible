@@ -1,5 +1,20 @@
 # Mudanças
 
+## 0.3.0 — 2026-12-10
+
+### Mudou
+
+- **Novo nome: Observatory** (antes Crucible). Comando `observatory`, pacote `observatory-rag`, `import observatory_rag`, execuções em `.observatory/`. O repositório agora é [github.com/Fguimaraes12/observatory](https://github.com/Fguimaraes12/observatory); o endereço antigo redireciona.
+
+### Novo
+
+- **CI:** os testes rodam a cada push no `main` e em todo PR, no Linux e no Windows.
+- **Release automática:** ao enviar uma tag `v*`, o GitHub testa, confere a versão, gera o pacote e cria a release com o trecho deste arquivo.
+
+### Compatibilidade
+
+- Execuções salvas pelas versões anteriores abrem normalmente no `observatory compare`. Para mantê-las na pasta padrão, renomeie `.crucible/` para `.observatory/`.
+
 ## 0.2.0 — 2026-12-09
 
 Resultado de testar o Crucible contra um RAG real de terceiros (AnythingLLM), além do chatbot de exemplo.

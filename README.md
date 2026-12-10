@@ -1,8 +1,8 @@
-# Crucible
+# Observatory
 
 **Ferramenta de avaliação para chatbots com RAG (Retrieval-Augmented Generation).**
 
-Crucible executa um conjunto de casos de teste contra a API de um chatbot, avalia cada resposta e informa — de forma reproduzível — se uma mudança no sistema melhorou ou degradou a qualidade.
+Observatory executa um conjunto de casos de teste contra a API de um chatbot, avalia cada resposta e informa — de forma reproduzível — se uma mudança no sistema melhorou ou degradou a qualidade.
 
 > **Status:** v0.2 ([mudanças](CHANGELOG.md)). Design em [`docs/design.md`](docs/design.md), pesquisa em [`docs/pesquisa.md`](docs/pesquisa.md), validação do juiz em [`docs/validacao-juiz.md`](docs/validacao-juiz.md). O andamento está nas [issues](../../issues) e nos [marcos](../../milestones).
 
@@ -32,7 +32,7 @@ Testes tradicionais não resolvem o problema, por dois motivos:
 1. **Saídas não determinísticas.** O mesmo modelo responde de formas diferentes à mesma pergunta; comparar strings exatas gera falsos negativos.
 2. **Erros silenciosos.** Uma resposta pode ser fluente, convincente e falsa (*alucinação*), ou correta mas sem base no documento recuperado.
 
-Crucible trata a avaliação como parte do ciclo de desenvolvimento: um conjunto fixo de casos, critérios explícitos e comparação entre versões.
+Observatory trata a avaliação como parte do ciclo de desenvolvimento: um conjunto fixo de casos, critérios explícitos e comparação entre versões.
 
 ## Como funciona
 
@@ -71,7 +71,7 @@ Crucible trata a avaliação como parte do ciclo de desenvolvimento: um conjunto
 | **Fidelidade** (*faithfulness*) | Cada afirmação da resposta está no contexto recuperado? | afirmações `sustentadas` · `não sustentadas` · `contraditas` (LLM-juiz) |
 | **Contém** | A resposta contém os trechos obrigatórios? | sim/não (determinística, opcional) |
 | **Custo e tempo** | Latência do app, tokens e tempo do juiz | Instrumentação |
-| **Regressão** | Casos que passavam e passaram a falhar | `crucible compare` |
+| **Regressão** | Casos que passavam e passaram a falhar | `observatory compare` |
 
 Cada caso termina em um de quatro estados: **aprovado**, **reprovado**, **erro do app** ou **erro do juiz**. Erros nunca contam como reprovação.
 
@@ -84,7 +84,7 @@ Um LLM avaliando outro LLM também erra. Quando um caso tem rótulo humano, o re
 Requer [uv](https://docs.astral.sh/uv/) e uma chave de API compatível com OpenAI para o juiz (o padrão é a API gratuita da NVIDIA, em [build.nvidia.com](https://build.nvidia.com)).
 
 ```bash
-git clone https://github.com/Fguimaraes12/crucible && cd crucible
+git clone https://github.com/Fguimaraes12/observatory && cd observatory
 uv sync
 export NVIDIA_API_KEY="nvapi-..."     # Windows (PowerShell): $env:NVIDIA_API_KEY = "nvapi-..."
 ```
@@ -94,16 +94,16 @@ A variável vale só para o terminal atual. Defina-a nos dois terminais abaixo, 
 **Só quer avaliar o seu chatbot**, sem o exemplo? Instale apenas a ferramenta e siga o [guia](docs/guia.md):
 
 ```bash
-uv tool install git+https://github.com/Fguimaraes12/crucible
-crucible run casos.yaml
+uv tool install git+https://github.com/Fguimaraes12/observatory
+observatory run casos.yaml
 ```
 
 **Testar com o chatbot de exemplo** (um RAG mínimo sobre um edital fictício, em [`exemplo/`](exemplo/)):
 
 ```bash
 uv run --extra exemplo uvicorn exemplo.app:app --port 8000   # terminal 1
-uv run crucible run exemplo/casos.yaml                       # terminal 2
-uv run crucible run exemplo/validacao.yaml                   # 30 respostas rotuladas: mede o juiz
+uv run observatory run exemplo/casos.yaml                       # terminal 2
+uv run observatory run exemplo/validacao.yaml                   # 30 respostas rotuladas: mede o juiz
 ```
 
 Testes: `uv run --extra exemplo pytest`
@@ -136,8 +136,8 @@ casos:
 **Execução:**
 
 ```bash
-crucible run casos.yaml              # salva relatório .html + dados .json em .crucible/execucoes/
-crucible compare <anterior> <atual>
+observatory run casos.yaml              # salva relatório .html + dados .json em .observatory/execucoes/
+observatory compare <anterior> <atual>
 ```
 
 **Saída** (trecho de uma execução real):
@@ -213,7 +213,7 @@ Stack: **Python 3.12**, dependências `openai`, `httpx`, `pydantic` e `pyyaml`. 
 | [DeepEval](https://github.com/confident-ai/deepeval) | Testes de LLM no estilo pytest |
 | [Ragas](https://github.com/explodinggradients/ragas) | Métricas específicas para pipelines de RAG |
 
-A comparação prática das três, com os mesmos casos e o mesmo juiz, está em [`docs/pesquisa.md`](docs/pesquisa.md). Nenhuma detectou todos os tipos de erro; as lacunas encontradas definiram o design do Crucible.
+A comparação prática das três, com os mesmos casos e o mesmo juiz, está em [`docs/pesquisa.md`](docs/pesquisa.md). Nenhuma detectou todos os tipos de erro; as lacunas encontradas definiram o design do Observatory.
 
 ## Licença
 

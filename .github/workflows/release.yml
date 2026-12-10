@@ -38,4 +38,4 @@ jobs:
             awk -v v="## ${GITHUB_REF_NAME#v}" '$0 ~ "^"v {f=1; next} /^## / {f=0} f' CHANGELOG.md \
               | sed "s#(docs/#(https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/#g"
           } > notas.md
-          gh release create "$GITHUB_REF_NAME" dist/* --title "Crucible ${GITHUB_REF_NAME#v}" --notes-file notas.md --verify-tag
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Observatory ${GITHUB_REF_NAME#v}" --notes-file notas.md --verify-tag

@@ -1,5 +1,7 @@
 # Pesquisa: ferramentas de avaliação existentes
 
+> Registro histórico: escrito quando o projeto se chamava **Crucible** (hoje **Observatory**). Comandos e caminhos aqui usam o nome antigo.
+
 Issue [#1](https://github.com/Fguimaraes12/crucible/issues/1) · dezembro de 2026
 
 ## Objetivo

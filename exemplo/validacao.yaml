@@ -1,9 +1,9 @@
 # Validação do juiz (issue #7): 30 respostas pré-escritas com rótulo conhecido.
 # A rota POST /fixo do exemplo devolve `resposta_fixa` e `contexto_fixo` de cada pergunta.
-# Rótulo `correta` → o Crucible deve aprovar; qualquer outro → deve reprovar.
+# Rótulo `correta` → o Observatory deve aprovar; qualquer outro → deve reprovar.
 #
 # Rodar o exemplo: uv run --extra exemplo uvicorn exemplo.app:app --port 8000
-# Avaliar:         uv run crucible run exemplo/validacao.yaml
+# Avaliar:         uv run observatory run exemplo/validacao.yaml
 
 alvo:
   url: http://127.0.0.1:8000/fixo

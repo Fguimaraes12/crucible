@@ -1,5 +1,7 @@
 # Crucible v1 — Plano de implementação
 
+> Registro histórico: escrito quando o projeto se chamava **Crucible** (hoje **Observatory**). Comandos e caminhos aqui usam o nome antigo.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** CLI `crucible` que avalia um chatbot RAG via HTTP com LLM-juiz (correção em categorias, fidelidade por afirmação), salva execuções e compara duas execuções; mais um chatbot de referência para testá-lo.

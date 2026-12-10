@@ -1,8 +1,8 @@
 import json
 import re
 
-from crucible.execucao import Execucao, ResultadoCaso
-from crucible.html import gerar_html
+from observatory_rag.execucao import Execucao, ResultadoCaso
+from observatory_rag.html import gerar_html
 
 
 def execucao(resposta="R$ 85,00"):

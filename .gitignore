@@ -1,5 +1,5 @@
 graphify-out/
 .venv/
 *.log
-.crucible/
+.observatory/
 __pycache__/

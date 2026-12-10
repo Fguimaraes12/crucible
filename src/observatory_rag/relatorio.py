@@ -1,5 +1,5 @@
 """Formatação dos resultados para o terminal."""
-from crucible.execucao import Execucao, ResultadoCaso
+from observatory_rag.execucao import Execucao, ResultadoCaso
 
 ICONE = {"aprovado": "✅ aprovado", "reprovado": "❌ reprovado", "erro_app": "⛔ erro do app", "erro_juiz": "⛔ erro do juiz"}
 ICONE_CORRECAO = {"correta": "✅ correta", "incompleta": "⚠️ incompleta", "errada": "❌ errada"}
@@ -86,7 +86,7 @@ def comparar(anterior: Execucao, atual: Execucao) -> str:
 
 
 def concordancia(ex: Execucao) -> tuple[int, int] | None:
-    """(acordos, total) entre o veredito do Crucible e o rótulo humano; rótulo `correta` espera aprovado."""
+    """(acordos, total) entre o veredito do Observatory e o rótulo humano; rótulo `correta` espera aprovado."""
     rotulados = [c for c in ex.casos if c.rotulo and not c.estado.startswith("erro")]
     if not rotulados:
         return None

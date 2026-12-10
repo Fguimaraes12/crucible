@@ -3,8 +3,8 @@ import json
 import httpx
 import pytest
 
-from crucible.alvo import ErroAlvo, chamar, preencher
-from crucible.config import Alvo
+from observatory_rag.alvo import ErroAlvo, chamar, preencher
+from observatory_rag.config import Alvo
 
 
 def alvo(resposta="answer", contexto=None):

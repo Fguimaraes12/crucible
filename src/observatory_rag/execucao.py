@@ -6,11 +6,11 @@ from typing import Callable, Literal
 
 from pydantic import BaseModel
 
-from crucible import __version__
-from crucible.alvo import ErroAlvo, RespostaAlvo
-from crucible.config import Config
-from crucible.juiz import ErroJuiz, ErroJuizFatal
-from crucible.metricas import (Correcao, Fidelidade, avaliar_correcao, avaliar_fidelidade, verificar_contem,
+from observatory_rag import __version__
+from observatory_rag.alvo import ErroAlvo, RespostaAlvo
+from observatory_rag.config import Config
+from observatory_rag.juiz import ErroJuiz, ErroJuizFatal
+from observatory_rag.metricas import (Correcao, Fidelidade, avaliar_correcao, avaliar_fidelidade, verificar_contem,
                                verificar_nao_contem)
 
 Estado = Literal["aprovado", "reprovado", "erro_app", "erro_juiz"]

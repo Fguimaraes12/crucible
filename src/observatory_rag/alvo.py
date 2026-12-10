@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import httpx
 
-from crucible.config import Alvo
+from observatory_rag.config import Alvo
 
 
 class ErroAlvo(Exception):

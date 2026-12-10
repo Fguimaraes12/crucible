@@ -8,7 +8,7 @@ from typing import TypeVar
 import openai
 from pydantic import BaseModel, ValidationError
 
-from crucible.config import JuizConfig
+from observatory_rag.config import JuizConfig
 
 T = TypeVar("T", bound=BaseModel)
 TENTATIVAS = 2  # 1 tentativa + 1 nova tentativa quando a saída vem vazia ou fora do formato

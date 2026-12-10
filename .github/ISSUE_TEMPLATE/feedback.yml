@@ -1,5 +1,5 @@
 name: Feedback de teste
-description: Rodou o Crucible no seu chatbot? Conte como foi.
+description: Rodou o Observatory no seu chatbot? Conte como foi.
 title: "[feedback] "
 labels: ["feedback"]
 body:
@@ -31,7 +31,7 @@ body:
     id: discordou
     attributes:
       label: Onde o juiz discordou de você?
-      description: Casos que ele aprovou e você reprovaria, ou o contrário. Cole a pergunta, a resposta e a justificativa do juiz (estão em .crucible/execucoes/*.json).
+      description: Casos que ele aprovou e você reprovaria, ou o contrário. Cole a pergunta, a resposta e a justificativa do juiz (estão em .observatory/execucoes/*.json).
   - type: textarea
     id: achou
     attributes:
