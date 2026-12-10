@@ -23,6 +23,8 @@ def _motivos(c: ResultadoCaso) -> list[str]:
         linhas += [f"  {a.veredito}: {a.texto}" for a in c.fidelidade.afirmacoes if a.veredito != "sustentada"]
     if c.contem_faltando:
         linhas.append(f"  faltou: {', '.join(c.contem_faltando)}")
+    if c.nao_contem_presentes:
+        linhas.append(f"  contém o que não devia: {', '.join(c.nao_contem_presentes)}")
     return linhas
 
 
@@ -82,7 +84,7 @@ def formatar_execucao(ex: Execucao) -> str:
             linhas.append(f"{c.id:<{largura}}{ICONE[c.estado]}: {c.erro}")
             continue
         correcao = ICONE_CORRECAO[c.correcao.categoria] if c.correcao else "—"
-        contem = "❌" if c.contem_faltando else "✅"
+        contem = "❌" if c.contem_faltando or c.nao_contem_presentes else "✅"
         linhas.append(f"{c.id:<{largura}}{correcao:<16}{_fidelidade(c):<26}{contem:<10}"
                       f"{c.segundos_app:<8.1f}{c.segundos_juiz:.0f}s")
 

@@ -54,3 +54,9 @@ def test_concordancia_sem_rotulos_e_none():
 def test_rodape_mostra_erros_sobre_o_total():
     ex = execucao_com_estados({"x": "aprovado", "y": "reprovado", "z": "erro_app"})
     assert "aprovados 1/2 · reprovados 1/2 · erros 1/3" in formatar_execucao(ex)
+
+
+def test_motivo_mostra_trecho_proibido():
+    ex = execucao_com_estados({"x": "reprovado"})
+    ex.casos[0].nao_contem_presentes = ["<think>"]
+    assert "contém o que não devia: <think>" in formatar_execucao(ex)

@@ -33,6 +33,7 @@ class Caso(BaseModel):
     pergunta: str
     referencia: str
     contem: list[str] = []
+    nao_contem: list[str] = []  # textos proibidos na resposta (ex.: "<think>")
     rotulo: str | None = None
 
 

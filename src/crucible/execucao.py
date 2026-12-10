@@ -10,7 +10,8 @@ from crucible import __version__
 from crucible.alvo import ErroAlvo, RespostaAlvo
 from crucible.config import Config
 from crucible.juiz import ErroJuiz, ErroJuizFatal
-from crucible.metricas import Correcao, Fidelidade, avaliar_correcao, avaliar_fidelidade, verificar_contem
+from crucible.metricas import (Correcao, Fidelidade, avaliar_correcao, avaliar_fidelidade, verificar_contem,
+                               verificar_nao_contem)
 
 Estado = Literal["aprovado", "reprovado", "erro_app", "erro_juiz"]
 
@@ -24,6 +25,7 @@ class ResultadoCaso(BaseModel):
     resposta: str | None
     contexto: list[str] | None
     contem_faltando: list[str]
+    nao_contem_presentes: list[str] = []  # padrão mantém legíveis execuções salvas antes deste campo
     segundos_app: float | None
     correcao: Correcao | None = None
     fidelidade: Fidelidade | None = None  # None = não avaliada (app não devolve contexto)
@@ -64,6 +66,7 @@ def _avaliar_caso(caso, chamar, juiz) -> ResultadoCaso:
         return ResultadoCaso(**base, estado="erro_app", erro=erro, resposta=None,
                              contexto=None, contem_faltando=[], segundos_app=None)
     faltando = verificar_contem(r.texto, caso.contem)
+    proibidos = verificar_nao_contem(r.texto, caso.nao_contem)
     correcao = fidelidade = erro = None
     tokens0, segundos0 = (juiz.tokens, juiz.segundos) if juiz else (0, 0.0)
     if juiz:
@@ -75,11 +78,12 @@ def _avaliar_caso(caso, chamar, juiz) -> ResultadoCaso:
             raise
         except Exception as e:  # erro inesperado do juiz também é erro_juiz, nunca reprovação
             erro = str(e) if isinstance(e, ErroJuiz) else f"{type(e).__name__}: {e}"
-    aprovado = (not faltando and (correcao is None or correcao.categoria == "correta")
+    aprovado = (not faltando and not proibidos and (correcao is None or correcao.categoria == "correta")
                 and (fidelidade is None or fidelidade.aprovada))
     return ResultadoCaso(
         **base, estado="erro_juiz" if erro else "aprovado" if aprovado else "reprovado", erro=erro,
-        resposta=r.texto, contexto=r.contexto, contem_faltando=faltando, segundos_app=round(r.segundos, 2),
+        resposta=r.texto, contexto=r.contexto, contem_faltando=faltando,
+        nao_contem_presentes=proibidos, segundos_app=round(r.segundos, 2),
         correcao=correcao, fidelidade=fidelidade,
         tokens_juiz=juiz.tokens - tokens0 if juiz else 0,
         segundos_juiz=round(juiz.segundos - segundos0, 2) if juiz else 0)

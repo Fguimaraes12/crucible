@@ -4,7 +4,7 @@ from crucible.alvo import ErroAlvo, RespostaAlvo
 from crucible.config import Alvo, Caso, Config, JuizConfig
 from crucible.execucao import Execucao, ResultadoCaso, carregar_execucao, executar, salvar
 from crucible.juiz import ErroJuiz, ErroJuizFatal
-from crucible.metricas import Afirmacao, Correcao, Fidelidade, verificar_contem
+from crucible.metricas import Afirmacao, Correcao, Fidelidade, verificar_contem, verificar_nao_contem
 
 
 def config(*casos):
@@ -142,3 +142,13 @@ def test_salvar_e_carregar_sem_dois_pontos(tmp_path, execucao_exemplo):
 def test_erro_fatal_do_juiz_interrompe_a_execucao(cfg_dois_casos, chamar_ok):
     with pytest.raises(ErroJuizFatal):
         executar(cfg_dois_casos, chamar_ok, "abc", JuizFalso(erro=ErroJuizFatal("chave inválida")))
+
+
+def test_nao_contem_ignora_maiusculas():
+    assert verificar_nao_contem("<THINK>pensando</think>Resposta", ["<think>", "lorem"]) == ["<think>"]
+
+
+def test_nao_contem_presente_reprova():
+    cfg = config(Caso(id="c1", pergunta="p1", referencia="r", nao_contem=["<think>"]))
+    ex = executar(cfg, lambda p: RespostaAlvo("<think>x</think>R$ 4.500", None, 0.1), "abc")
+    assert ex.casos[0].estado == "reprovado" and ex.casos[0].nao_contem_presentes == ["<think>"]

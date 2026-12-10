@@ -129,6 +129,7 @@ casos:
     pergunta: Qual o salário do cargo de analista?
     referencia: R$ 4.500,00
     contem: ["4.500"]     # opcional
+    nao_contem: ["<think>"]  # opcional: o que não pode aparecer
     rotulo: alucinacao    # opcional: rótulo humano
 ```
 
