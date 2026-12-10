@@ -8,7 +8,7 @@ Passo a passo para avaliar um chatbot com RAG que **não é** o exemplo do repos
 - A resposta em texto num campo do JSON.
 - **Opcional, mas recomendado:** os trechos recuperados pela busca num campo da resposta, como **lista de textos** (ou um texto só). Sem eles, o Crucible avalia apenas a correção, e a fidelidade aparece como "— não avaliada".
 
-**Ainda não suportado na v0.1** (se te bloquear, registre no feedback):
+**Ainda não suportado na v0.2** (se te bloquear, registre no feedback):
 
 - GET, streaming e conversas com várias mensagens;
 - índices numéricos no caminho dos campos (`data.items.0.text`). Use chaves de objeto (`data.reply`) e, para listas de objetos, `lista[].campo`.

@@ -1,6 +1,6 @@
 [project]
 name = "crucible"
-version = "0.1.0"
+version = "0.2.0"
 description = "Ferramenta de avaliação para chatbots com RAG"
 readme = "README.md"
 license = "MIT"

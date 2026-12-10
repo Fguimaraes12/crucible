@@ -4,7 +4,7 @@
 
 Crucible executa um conjunto de casos de teste contra a API de um chatbot, avalia cada resposta e informa — de forma reproduzível — se uma mudança no sistema melhorou ou degradou a qualidade.
 
-> **Status:** v0.1 funcional. Design em [`docs/design.md`](docs/design.md), pesquisa em [`docs/pesquisa.md`](docs/pesquisa.md), validação do juiz em [`docs/validacao-juiz.md`](docs/validacao-juiz.md). O andamento está nas [issues](../../issues) e nos [marcos](../../milestones).
+> **Status:** v0.2 ([mudanças](CHANGELOG.md)). Design em [`docs/design.md`](docs/design.md), pesquisa em [`docs/pesquisa.md`](docs/pesquisa.md), validação do juiz em [`docs/validacao-juiz.md`](docs/validacao-juiz.md). O andamento está nas [issues](../../issues) e nos [marcos](../../milestones).
 
 ---
 
