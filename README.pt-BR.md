@@ -8,7 +8,7 @@ Observatory executa um conjunto de casos de teste contra a API de um chatbot, av
 
 ![Relatório do Observatory: um caso reprovado com o motivo e um aprovado, cada um com o veredito do juiz por afirmação](docs/img/relatorio.png)
 
-> **Status:** v0.3 ([mudanças](CHANGELOG.md)). Design em [`docs/design.md`](docs/design.md), pesquisa em [`docs/pesquisa.md`](docs/pesquisa.md), validação do juiz em [`docs/validacao-juiz.md`](docs/validacao-juiz.md). O andamento está nas [issues](../../issues) e nos [marcos](../../milestones).
+> **Status:** v0.3 ([mudanças](CHANGELOG.md)). **[Visão geral: fluxo, decisões e tecnologias](docs/visao-geral.md)**. Design em [`docs/design.md`](docs/design.md), pesquisa em [`docs/pesquisa.md`](docs/pesquisa.md), validação do juiz em [`docs/validacao-juiz.md`](docs/validacao-juiz.md). O andamento está nas [issues](../../issues) e nos [marcos](../../milestones).
 
 ---
 
