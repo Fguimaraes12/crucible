@@ -134,10 +134,13 @@ uv run crucible compare .crucible/execucoes/<antes>.json .crucible/execucoes/<de
 ```
 regressões (aprovado → reprovado): prazo-inscricao
 melhoras   (reprovado → aprovado): taxa-inscricao
+mudanças nos critérios:
+  prazo-inscricao: correção correta → incompleta · contem ✅ → ❌
+  data-prova: correção errada → correta · nao_contem ✅ → ❌
 aprovados 4/6 → 4/6 · tokens do juiz −3%
 ```
 
-O juiz também varia um pouco entre execuções. Antes de confiar numa regressão isolada, rode de novo.
+"Mudanças nos critérios" mostra o que mudou em cada verificação, inclusive quando o caso continua reprovado (ex.: a correção melhorou, mas outro critério ainda falha). O juiz também varia um pouco entre execuções. Antes de confiar numa regressão isolada, rode de novo.
 
 **Rótulos:** se você preencher `rotulo` (`correta` ou qualquer outro valor para "errada"), o relatório mostra quanto o juiz concorda com você e quais casos divergem. É o jeito de saber se o juiz merece confiança **no seu domínio**.
 

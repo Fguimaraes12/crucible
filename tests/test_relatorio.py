@@ -69,3 +69,17 @@ def test_variacao_de_tokens_menor_que_meio_por_cento_e_zero():
 
 def test_coluna_app_mostra_segundos():
     assert "0.1s" in formatar_execucao(execucao_com_estados({"x": "aprovado"}))
+
+
+def test_compare_mostra_mudanca_de_criterio_sem_mudar_estado():
+    from crucible.metricas import Afirmacao, Correcao, Fidelidade
+    a = execucao_com_estados({"x": "reprovado", "y": "aprovado"})
+    b = execucao_com_estados({"x": "reprovado", "y": "aprovado"})
+    a.casos[0].correcao = Correcao(categoria="incompleta", justificativa="j")
+    a.casos[0].contem_faltando = ["15 de março"]
+    b.casos[0].correcao = Correcao(categoria="correta", justificativa="j")
+    b.casos[0].nao_contem_presentes = ["<think>"]
+    b.casos[0].fidelidade = Fidelidade(afirmacoes=[Afirmacao(texto="t", veredito="sustentada")], justificativa="j")
+    saida = comparar(a, b)
+    assert "x: correção incompleta → correta · fidelidade não avaliada → ✅ · contem ❌ → ✅ · nao_contem ✅ → ❌" in saida
+    assert "y:" not in saida  # sem mudança, não aparece

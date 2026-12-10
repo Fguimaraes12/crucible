@@ -34,6 +34,14 @@ def _placar(ex: Execucao) -> str:
     return f"{aprovados}/{avaliados}"
 
 
+def _criterios(c: ResultadoCaso) -> dict[str, str]:
+    def ok(falhou: bool) -> str:
+        return "❌" if falhou else "✅"
+    return {"correção": c.correcao.categoria if c.correcao else "não avaliada",
+            "fidelidade": ok(not c.fidelidade.aprovada) if c.fidelidade else "não avaliada",
+            "contem": ok(bool(c.contem_faltando)), "nao_contem": ok(bool(c.nao_contem_presentes))}
+
+
 def comparar(anterior: Execucao, atual: Execucao) -> str:
     antes = {c.id: c for c in anterior.casos}
     depois = {c.id: c for c in atual.casos}
@@ -53,6 +61,15 @@ def comparar(anterior: Execucao, atual: Execucao) -> str:
     linhas.append(f"melhoras   (reprovado → aprovado): {', '.join(transicao('reprovado', 'aprovado')) or 'nenhuma'}")
     if erros_novos:
         linhas.append(f"erros novos: {', '.join(erros_novos)}")
+    mudancas = []
+    for i in comuns:
+        if antes[i].estado.startswith("erro") or depois[i].estado.startswith("erro"):
+            continue  # caso com erro não tem critérios para comparar
+        de, para = _criterios(antes[i]), _criterios(depois[i])
+        if diff := [f"{k} {de[k]} → {para[k]}" for k in de if de[k] != para[k]]:
+            mudancas.append(f"  {i}: {' · '.join(diff)}")
+    if mudancas:  # mostra o que mudou mesmo quando o estado final do caso não mudou
+        linhas += ["mudanças nos critérios:", *mudancas]
     if novos := [i for i in depois if i not in antes]:
         linhas.append(f"novos: {', '.join(novos)}")
     if removidos := [i for i in antes if i not in depois]:
