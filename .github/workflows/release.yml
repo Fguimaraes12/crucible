@@ -1,0 +1,41 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write  # criar a release
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv run --extra exemplo pytest -q
+
+  publicar:
+    needs: testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Versão da tag bate com o pyproject
+        run: test "${GITHUB_REF_NAME#v}" = "$(uv version --short)"
+
+      - run: uv build
+
+      - name: Criar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            printf 'Instalar esta versão:\n\n```\nuv tool install git+https://github.com/%s@%s\n```\n\n' "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME"
+            awk -v v="## ${GITHUB_REF_NAME#v}" '$0 ~ "^"v {f=1; next} /^## / {f=0} f' CHANGELOG.md \
+              | sed "s#(docs/#(https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/#g"
+          } > notas.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Crucible ${GITHUB_REF_NAME#v}" --notes-file notas.md --verify-tag
