@@ -1,5 +1,5 @@
 """Formatação dos resultados para o terminal."""
-from observatory_rag.execucao import Execucao, ResultadoCaso
+from observatory.execucao import Execucao, ResultadoCaso
 
 ICONE = {"aprovado": "✅ aprovado", "reprovado": "❌ reprovado", "erro_app": "⛔ erro do app", "erro_juiz": "⛔ erro do juiz"}
 ICONE_CORRECAO = {"correta": "✅ correta", "incompleta": "⚠️ incompleta", "errada": "❌ errada"}

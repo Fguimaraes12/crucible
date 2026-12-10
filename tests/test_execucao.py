@@ -1,10 +1,10 @@
 import pytest
 
-from observatory_rag.alvo import ErroAlvo, RespostaAlvo
-from observatory_rag.config import Alvo, Caso, Config, JuizConfig
-from observatory_rag.execucao import Execucao, ResultadoCaso, carregar_execucao, executar, salvar
-from observatory_rag.juiz import ErroJuiz, ErroJuizFatal
-from observatory_rag.metricas import Afirmacao, Correcao, Fidelidade, verificar_contem, verificar_nao_contem
+from observatory.alvo import ErroAlvo, RespostaAlvo
+from observatory.config import Alvo, Caso, Config, JuizConfig
+from observatory.execucao import Execucao, ResultadoCaso, carregar_execucao, executar, salvar
+from observatory.juiz import ErroJuiz, ErroJuizFatal
+from observatory.metricas import Afirmacao, Correcao, Fidelidade, verificar_contem, verificar_nao_contem
 
 
 def config(*casos):

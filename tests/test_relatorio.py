@@ -1,5 +1,5 @@
-from observatory_rag.execucao import Execucao, ResultadoCaso
-from observatory_rag.relatorio import comparar, concordancia, formatar_execucao
+from observatory.execucao import Execucao, ResultadoCaso
+from observatory.relatorio import comparar, concordancia, formatar_execucao
 
 
 def execucao_com_estados(estados, tokens=0, modelo="m"):
@@ -72,7 +72,7 @@ def test_coluna_app_mostra_segundos():
 
 
 def test_compare_mostra_mudanca_de_criterio_sem_mudar_estado():
-    from observatory_rag.metricas import Afirmacao, Correcao, Fidelidade
+    from observatory.metricas import Afirmacao, Correcao, Fidelidade
     a = execucao_com_estados({"x": "reprovado", "y": "aprovado"})
     b = execucao_com_estados({"x": "reprovado", "y": "aprovado"})
     a.casos[0].correcao = Correcao(categoria="incompleta", justificativa="j")

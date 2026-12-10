@@ -4,7 +4,7 @@
 
 ### Mudou
 
-- **Novo nome: Observatory** (antes Crucible). Comando `observatory`, pacote `observatory-rag`, `import observatory_rag`, execuções em `.observatory/`. O repositório agora é [github.com/Fguimaraes12/observatory](https://github.com/Fguimaraes12/observatory); o endereço antigo redireciona.
+- **Novo nome: Observatory** (antes Crucible). Comando `observatory`, pacote `observatory-rag`, `import observatory`, execuções em `.observatory/`. O repositório agora é [github.com/Fguimaraes12/observatory](https://github.com/Fguimaraes12/observatory); o endereço antigo redireciona.
 
 ### Novo
 

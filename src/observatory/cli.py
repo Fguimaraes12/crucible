@@ -7,12 +7,12 @@ from pathlib import Path
 
 import httpx
 
-from observatory_rag import alvo
-from observatory_rag.config import ErroConfig, carregar
-from observatory_rag.html import gerar_html
-from observatory_rag.execucao import carregar_execucao, executar, hash_arquivo, salvar
-from observatory_rag.juiz import ErroJuizFatal, Juiz
-from observatory_rag.relatorio import comparar, formatar_execucao
+from observatory import alvo
+from observatory.config import ErroConfig, carregar
+from observatory.html import gerar_html
+from observatory.execucao import carregar_execucao, executar, hash_arquivo, salvar
+from observatory.juiz import ErroJuizFatal, Juiz
+from observatory.relatorio import comparar, formatar_execucao
 
 PASTA_EXECUCOES = Path(".observatory/execucoes")
 

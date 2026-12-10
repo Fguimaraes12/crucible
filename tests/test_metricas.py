@@ -1,4 +1,4 @@
-from observatory_rag.metricas import Afirmacao, Fidelidade
+from observatory.metricas import Afirmacao, Fidelidade
 
 
 def test_fidelidade_sem_afirmacoes_e_aprovada():

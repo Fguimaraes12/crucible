@@ -1,6 +1,6 @@
 import pytest
 
-from observatory_rag.config import ErroConfig, carregar
+from observatory.config import ErroConfig, carregar
 
 YAML = """
 alvo:

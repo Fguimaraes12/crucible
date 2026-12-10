@@ -152,7 +152,7 @@ casos.yaml ─▶ config ─▶ run ──▶ alvo (HTTP) ──▶ chatbot
 
 ## 7. Stack
 
-- Python 3.12, gerenciado com `uv`; pacote em `src/observatory_rag/`, comando `observatory`.
+- Python 3.12, gerenciado com `uv`; pacote em `src/observatory/`, comando `observatory`.
 - Dependências: `openai` (juiz e, via `httpx` que ele já inclui, as chamadas ao alvo), `pyyaml`. `pydantic` vem com o `openai`.
 - CLI com `argparse` (2 comandos não justificam dependência).
 - Testes com `pytest`; o juiz é substituído por um falso nos testes (sem rede).
