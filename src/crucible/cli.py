@@ -9,6 +9,7 @@ import httpx
 
 from crucible import alvo
 from crucible.config import ErroConfig, carregar
+from crucible.html import gerar_html
 from crucible.execucao import carregar_execucao, executar, hash_arquivo, salvar
 from crucible.juiz import ErroJuizFatal, Juiz
 from crucible.relatorio import comparar, formatar_execucao
@@ -31,8 +32,11 @@ def _run(args) -> int:
         print(f"erro: {e}", file=sys.stderr)
         return 2
     caminho = salvar(ex, args.saida)
+    html = caminho.with_suffix(".html")
+    html.write_text(gerar_html(ex), encoding="utf-8")
     print(formatar_execucao(ex))
     print(f"execução salva em {caminho}")
+    print(f"relatório: {html.resolve()}")
     if ex.interrompida:
         print(f"interrompida (Ctrl+C): {len(ex.casos)} de {len(cfg.casos)} casos avaliados", file=sys.stderr)
         return 130

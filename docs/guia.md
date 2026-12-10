@@ -121,7 +121,12 @@ juiz (nvidia/nemotron-3.5-super-vl-120b-a12b): 4.800 tokens · 27s
 - **reprovado:** qualquer uma das três falhou. O motivo aparece em "motivos das reprovações".
 - **erro_app / erro_juiz:** a chamada falhou (app fora do ar, campo ausente, juiz fora do formato). **Erros não contam como reprovação.** A mensagem diz o que houve.
 
-Cada execução fica salva em `.crucible/execucoes/<data>.json`, com respostas, trechos e justificativas completas. Conte com uns 10 s e uns 1.500 tokens do juiz por caso. Ctrl+C interrompe e salva o que já foi avaliado.
+Cada execução fica salva em `.crucible/execucoes/` (ou na pasta de `--saida`) em dois arquivos de mesmo nome:
+
+- **`<data>.html`:** o relatório para ler. Abra no navegador: reprovados e erros primeiro, com o motivo, a resposta (com o texto proibido destacado), o veredito do juiz por afirmação e os trechos recuperados.
+- **`<data>.json`:** os dados completos, usados pelo `crucible compare`.
+
+ Conte com uns 10 s e uns 1.500 tokens do juiz por caso. Ctrl+C interrompe e salva o que já foi avaliado.
 
 ## 6. Compare versões
 

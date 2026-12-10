@@ -136,7 +136,7 @@ casos:
 **Execução:**
 
 ```bash
-crucible run casos.yaml              # salva em .crucible/execucoes/
+crucible run casos.yaml              # salva relatório .html + dados .json em .crucible/execucoes/
 crucible compare <anterior> <atual>
 ```
 

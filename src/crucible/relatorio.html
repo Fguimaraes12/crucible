@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- Molde fixo do relatório do Crucible. Cada execução só troca o bloco de dados abaixo; o visual é editado aqui. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible · relatório</title>
+<style>
+  :root {
+    --fundo: #f6f7f9; --cartao: #fff; --texto: #1d2330; --suave: #5d6778; --borda: #e2e5ea;
+    --ok: #1a7f37; --ok-fundo: #e6f4ea; --falha: #c62828; --falha-fundo: #fdecea;
+    --aviso: #9a6700; --aviso-fundo: #fff4d6; --erro: #6e40c9; --erro-fundo: #f1ebfc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #0f1115; --cartao: #181b22; --texto: #e6e8ec; --suave: #9aa3b2; --borda: #2a2f3a;
+      --ok: #4cc26a; --ok-fundo: #15301d; --falha: #ff6b6b; --falha-fundo: #3a1717;
+      --aviso: #e3b341; --aviso-fundo: #3a2e0f; --erro: #b18cff; --erro-fundo: #2a1f45;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .meta { color: var(--suave); font-size: 13px; }
+  .placar { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+  .bloco { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 16px; min-width: 140px; }
+  .bloco b { display: block; font-size: 24px; line-height: 1.2; }
+  .bloco span { color: var(--suave); font-size: 13px; }
+  .alerta { background: var(--aviso-fundo); color: var(--aviso); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+  details.caso { background: var(--cartao); border: 1px solid var(--borda); border-left: 4px solid var(--borda);
+                 border-radius: 10px; margin-bottom: 12px; }
+  details.caso.aprovado { border-left-color: var(--ok); }
+  details.caso.reprovado { border-left-color: var(--falha); }
+  details.caso.erro { border-left-color: var(--erro); }
+  details.caso > summary { cursor: pointer; padding: 12px 16px; display: flex; align-items: center; gap: 10px; list-style: none; }
+  details.caso > summary::-webkit-details-marker { display: none; }
+  .id { font-weight: 600; font-family: ui-monospace, Consolas, monospace; }
+  .tempo { margin-left: auto; color: var(--suave); font-size: 13px; white-space: nowrap; }
+  .selo { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .selo.ok { background: var(--ok-fundo); color: var(--ok); }
+  .selo.falha { background: var(--falha-fundo); color: var(--falha); }
+  .selo.aviso { background: var(--aviso-fundo); color: var(--aviso); }
+  .selo.erro { background: var(--erro-fundo); color: var(--erro); }
+  .selo.neutro { background: var(--fundo); color: var(--suave); }
+  .corpo { padding: 0 16px 16px; }
+  .campo { margin-top: 12px; }
+  .rotulo { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); margin-bottom: 2px; }
+  .texto { white-space: pre-wrap; word-break: break-word; }
+  .resposta { background: var(--fundo); border-radius: 8px; padding: 10px 12px; }
+  mark { background: var(--falha-fundo); color: var(--falha); font-weight: 600; border-radius: 3px; padding: 0 2px; }
+  .motivos { background: var(--falha-fundo); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .motivos.erro { background: var(--erro-fundo); }
+  .motivos ul { margin: 4px 0 0; padding-left: 20px; }
+  .afirmacao { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--borda); }
+  .afirmacao:first-of-type { border-top: 0; }
+  .justificativa { color: var(--suave); font-size: 14px; }
+  details.trechos { margin-top: 12px; }
+  details.trechos > summary { cursor: pointer; color: var(--suave); font-size: 14px; }
+  .trecho { background: var(--fundo); border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 14px; }
+  .trecho b { color: var(--suave); font-weight: 600; margin-right: 6px; }
+  footer { color: var(--suave); font-size: 12px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main id="raiz"></main>
+<script id="dados" type="application/json">__DADOS_DA_EXECUCAO__</script>
+<script>
+// Monta a página só com textContent: respostas do chatbot nunca são interpretadas como HTML.
+const { execucao: ex, concordancia } = JSON.parse(document.getElementById("dados").textContent);
+
+function el(tag, classe, texto) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined && texto !== null) e.textContent = texto;
+  return e;
+}
+function filhos(pai, ...lista) { lista.filter(Boolean).forEach(f => pai.appendChild(f)); return pai; }
+function campo(rotulo, conteudo) {
+  return filhos(el("div", "campo"), el("div", "rotulo", rotulo), typeof conteudo === "string" ? el("div", "texto", conteudo) : conteudo);
+}
+const num = n => n.toLocaleString("pt-BR");
+
+const ESTADO = {
+  aprovado: ["aprovado", "ok", "aprovado"], reprovado: ["reprovado", "falha", "reprovado"],
+  erro_app: ["erro do app", "erro", "erro"], erro_juiz: ["erro do juiz", "erro", "erro"],
+};
+const CORRECAO = { correta: "ok", incompleta: "aviso", errada: "falha" };
+const VEREDITO = { sustentada: ["sustentada", "ok"], nao_sustentada: ["não sustentada", "aviso"], contradita: ["contradita", "falha"] };
+
+// Resposta com os textos proibidos (nao_contem) destacados.
+function resposta(texto, proibidos) {
+  const caixa = el("div", "texto resposta");
+  if (!proibidos.length) { caixa.textContent = texto; return caixa; }
+  const padrao = new RegExp("(" + proibidos.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+  texto.split(padrao).forEach((parte, i) => caixa.appendChild(i % 2 ? el("mark", "", parte) : document.createTextNode(parte)));
+  return caixa;
+}
+
+function motivos(c) {
+  const lista = [];
+  if (c.erro) lista.push(c.erro);
+  if (c.correcao && c.correcao.categoria !== "correta") lista.push(`Correção ${c.correcao.categoria}: ${c.correcao.justificativa}`);
+  if (c.fidelidade) c.fidelidade.afirmacoes.filter(a => a.veredito !== "sustentada")
+    .forEach(a => lista.push(`Afirmação ${VEREDITO[a.veredito][0]}: “${a.texto}”`));
+  if (c.contem_faltando.length) lista.push(`Faltou na resposta: ${c.contem_faltando.join(", ")}`);
+  if ((c.nao_contem_presentes || []).length) lista.push(`Contém o que não devia: ${c.nao_contem_presentes.join(", ")}`);
+  return lista;
+}
+
+function caso(c) {
+  const [nome, cor, classe] = ESTADO[c.estado];
+  const d = el("details", "caso " + classe);
+  d.open = c.estado !== "aprovado";
+  const tempos = c.segundos_app === null ? "" : `app ${c.segundos_app.toFixed(1)}s · juiz ${Math.round(c.segundos_juiz)}s · ${num(c.tokens_juiz)} tokens`;
+  filhos(d, filhos(el("summary"), el("span", "selo " + cor, nome), el("span", "id", c.id), el("span", "tempo", tempos)));
+
+  const corpo = el("div", "corpo");
+  const m = motivos(c);
+  if (m.length) {
+    const titulo = c.estado.startsWith("erro") ? "O que deu errado" : "Por que reprovou";
+    filhos(corpo, filhos(el("div", "motivos" + (c.estado.startsWith("erro") ? " erro" : "")),
+      el("b", "", titulo), filhos(el("ul"), ...m.map(t => el("li", "", t)))));
+  }
+  filhos(corpo, campo("Pergunta", c.pergunta), c.referencia && campo("Referência (resposta esperada)", c.referencia));
+  if (c.resposta !== null) filhos(corpo, campo("Resposta do chatbot", resposta(c.resposta, c.nao_contem_presentes || [])));
+
+  if (c.correcao) {
+    filhos(corpo, campo("Correção", filhos(el("div"),
+      el("span", "selo " + CORRECAO[c.correcao.categoria], c.correcao.categoria), document.createTextNode(" "),
+      el("span", "justificativa", c.correcao.justificativa))));
+  }
+  if (c.fidelidade) {
+    const afs = c.fidelidade.afirmacoes, ok = afs.filter(a => a.veredito === "sustentada").length;
+    const caixa = filhos(el("div"), el("span", "selo " + (ok === afs.length ? "ok" : "falha"), `${ok}/${afs.length} sustentadas`),
+      document.createTextNode(" "), el("span", "justificativa", c.fidelidade.justificativa));
+    afs.forEach(a => filhos(caixa, filhos(el("div", "afirmacao"),
+      el("span", "selo " + VEREDITO[a.veredito][1], VEREDITO[a.veredito][0]), el("span", "", a.texto))));
+    filhos(corpo, campo("Fidelidade aos trechos", caixa));
+  } else if (c.resposta !== null && c.contexto === null) {
+    filhos(corpo, campo("Fidelidade aos trechos", el("span", "selo neutro", "não avaliada (o app não devolve trechos)")));
+  }
+  if (c.contexto && !c.contexto.length) {
+    filhos(corpo, campo("Trechos recuperados pelo chatbot", el("span", "selo aviso", "nenhum trecho recuperado (a busca não encontrou nada)")));
+  } else if (c.contexto) {
+    const t = filhos(el("details", "trechos"), el("summary", "", `Trechos recuperados pelo chatbot (${c.contexto.length})`));
+    c.contexto.forEach((x, i) => filhos(t, filhos(el("div", "trecho texto"), el("b", "", `[${i + 1}]`), document.createTextNode(x))));
+    filhos(corpo, t);
+  }
+  return filhos(d, corpo);
+}
+
+const raiz = document.getElementById("raiz");
+const conta = e => ex.casos.filter(c => e(c.estado)).length;
+const aprovados = conta(e => e === "aprovado"), reprovados = conta(e => e === "reprovado"), erros = conta(e => e.startsWith("erro"));
+const avaliados = aprovados + reprovados;
+const tokens = ex.casos.reduce((s, c) => s + c.tokens_juiz, 0);
+const data = new Date(ex.data).toLocaleString("pt-BR");
+
+filhos(raiz, el("h1", "", "Relatório do Crucible"),
+  el("div", "meta", `${data} · juiz ${ex.modelo_juiz} · ${num(tokens)} tokens · casos ${ex.hash_casos}` + (ex.id_execucao ? ` · execução ${ex.id_execucao}` : "")));
+if (ex.interrompida) filhos(raiz, el("div", "alerta", `Execução interrompida (Ctrl+C): só ${ex.casos.length} casos foram avaliados.`));
+
+const bloco = (valor, texto) => filhos(el("div", "bloco"), el("b", "", valor), el("span", "", texto));
+filhos(raiz, filhos(el("div", "placar"),
+  bloco(`${aprovados}/${avaliados}`, "aprovados"), bloco(`${reprovados}/${avaliados}`, "reprovados"),
+  bloco(`${erros}/${ex.casos.length}`, "erros (não contam como reprovação)"),
+  concordancia && bloco(`${concordancia[0]}/${concordancia[1]}`, "concordância com seus rótulos")));
+
+const ordem = { erro_app: 0, erro_juiz: 0, reprovado: 1, aprovado: 2 };
+[...ex.casos].sort((a, b) => ordem[a.estado] - ordem[b.estado]).forEach(c => raiz.appendChild(caso(c)));
+filhos(raiz, el("footer", "", `Gerado pelo Crucible ${ex.versao}. Dados completos no .json de mesmo nome.`));
+</script>
+</body>
+</html>

@@ -19,6 +19,7 @@ Estado = Literal["aprovado", "reprovado", "erro_app", "erro_juiz"]
 class ResultadoCaso(BaseModel):
     id: str
     pergunta: str
+    referencia: str = ""  # padrão mantém legíveis execuções salvas antes deste campo
     rotulo: str | None
     estado: Estado
     erro: str | None
@@ -61,7 +62,7 @@ def executar(cfg: Config, chamar: Callable[[str], RespostaAlvo], hash_casos: str
 
 
 def _avaliar_caso(caso, chamar, juiz) -> ResultadoCaso:
-    base = dict(id=caso.id, pergunta=caso.pergunta, rotulo=caso.rotulo)
+    base = dict(id=caso.id, pergunta=caso.pergunta, referencia=caso.referencia, rotulo=caso.rotulo)
     try:
         r = chamar(caso.pergunta)
     except Exception as e:  # nunca perder a execução inteira por causa de um caso

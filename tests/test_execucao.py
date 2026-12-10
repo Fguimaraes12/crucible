@@ -156,3 +156,7 @@ def test_nao_contem_presente_reprova():
 
 def test_execucao_guarda_id(cfg_dois_casos, chamar_ok):
     assert executar(cfg_dois_casos, chamar_ok, "abc", id_execucao="x1").id_execucao == "x1"
+
+
+def test_resultado_guarda_a_referencia(cfg_dois_casos, chamar_ok):
+    assert executar(cfg_dois_casos, chamar_ok, "abc").casos[0].referencia == "R$ 4.500"
