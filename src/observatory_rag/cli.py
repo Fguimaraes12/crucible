@@ -1,4 +1,4 @@
-"""Linha de comando: crucible run | compare."""
+"""Linha de comando: observatory run | compare."""
 import argparse
 import sys
 import uuid
@@ -7,14 +7,14 @@ from pathlib import Path
 
 import httpx
 
-from crucible import alvo
-from crucible.config import ErroConfig, carregar
-from crucible.html import gerar_html
-from crucible.execucao import carregar_execucao, executar, hash_arquivo, salvar
-from crucible.juiz import ErroJuizFatal, Juiz
-from crucible.relatorio import comparar, formatar_execucao
+from observatory_rag import alvo
+from observatory_rag.config import ErroConfig, carregar
+from observatory_rag.html import gerar_html
+from observatory_rag.execucao import carregar_execucao, executar, hash_arquivo, salvar
+from observatory_rag.juiz import ErroJuizFatal, Juiz
+from observatory_rag.relatorio import comparar, formatar_execucao
 
-PASTA_EXECUCOES = Path(".crucible/execucoes")
+PASTA_EXECUCOES = Path(".observatory/execucoes")
 
 
 def _run(args) -> int:
@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     for fluxo in (sys.stdout, sys.stderr):  # console do Windows pode não ser UTF-8
         if hasattr(fluxo, "reconfigure"):
             fluxo.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(prog="crucible", description="Avaliação de chatbots com RAG")
+    parser = argparse.ArgumentParser(prog="observatory", description="Avaliação de chatbots com RAG")
     sub = parser.add_subparsers(dest="comando", required=True)
     run = sub.add_parser("run", help="executa os casos contra o chatbot")
     run.add_argument("casos", type=Path)

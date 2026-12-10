@@ -1,12 +1,12 @@
-# Design do Crucible (v1)
+# Design do Observatory (v1)
 
-Issue [#2](https://github.com/Fguimaraes12/crucible/issues/2) · base: [`docs/pesquisa.md`](pesquisa.md)
+Issue [#2](https://github.com/Fguimaraes12/observatory/issues/2) · base: [`docs/pesquisa.md`](pesquisa.md)
 
 ## 1. Objetivo
 
 Dizer, de forma confiável, se as respostas de um chatbot com RAG estão **corretas** e **sustentadas pelos documentos**, e **o que mudou** entre duas versões do chatbot.
 
-O usuário é o desenvolvedor do chatbot. Ele escreve casos de teste uma vez e roda o Crucible a cada mudança (modelo, prompt, chunking).
+O usuário é o desenvolvedor do chatbot. Ele escreve casos de teste uma vez e roda o Observatory a cada mudança (modelo, prompt, chunking).
 
 ## 2. Escopo
 
@@ -64,8 +64,8 @@ casos:
 ### 4.2 Comandos
 
 ```bash
-crucible run casos.yaml              # executa e salva em .crucible/execucoes/<data-hora>.json
-crucible compare <anterior> <atual>  # compara duas execuções salvas
+observatory run casos.yaml              # executa e salva em .observatory/execucoes/<data-hora>.json
+observatory compare <anterior> <atual>  # compara duas execuções salvas
 ```
 
 ### 4.3 Saída de `run`
@@ -135,7 +135,7 @@ casos.yaml ─▶ config ─▶ run ──▶ alvo (HTTP) ──▶ chatbot
                          ├──▶ juiz (OpenAI-compatível) ──▶ correção, fidelidade
                          ├──▶ contem
                          ▼
-               .crucible/execucoes/*.json ─▶ relatorio / compare
+               .observatory/execucoes/*.json ─▶ relatorio / compare
 ```
 
 | Módulo | Responsabilidade |
@@ -148,11 +148,11 @@ casos.yaml ─▶ config ─▶ run ──▶ alvo (HTTP) ──▶ chatbot
 | `relatorio.py` | Tabela do `run` e diff do `compare` |
 | `cli.py` | `argparse` com `run` e `compare` |
 
-**Execução salva** (`.crucible/execucoes/2026-12-09T15-30-00.json`): versão do Crucible, hash do `casos.yaml`, modelo do juiz, e por caso: resposta, contexto, estado, resultado de cada métrica (categoria/contagens + justificativa), latência do app, tokens e tempo do juiz.
+**Execução salva** (`.observatory/execucoes/2026-12-09T15-30-00.json`): versão do Observatory, hash do `casos.yaml`, modelo do juiz, e por caso: resposta, contexto, estado, resultado de cada métrica (categoria/contagens + justificativa), latência do app, tokens e tempo do juiz.
 
 ## 7. Stack
 
-- Python 3.12, gerenciado com `uv`; pacote em `src/crucible/`, comando `crucible`.
+- Python 3.12, gerenciado com `uv`; pacote em `src/observatory_rag/`, comando `observatory`.
 - Dependências: `openai` (juiz e, via `httpx` que ele já inclui, as chamadas ao alvo), `pyyaml`. `pydantic` vem com o `openai`.
 - CLI com `argparse` (2 comandos não justificam dependência).
 - Testes com `pytest`; o juiz é substituído por um falso nos testes (sem rede).

@@ -1,6 +1,6 @@
 # Validação do juiz (issue #7)
 
-Pergunta: os veredictos do Crucible batem com um rótulo humano?
+Pergunta: os veredictos do Observatory batem com um rótulo humano?
 
 ## Método
 
@@ -18,7 +18,7 @@ Pergunta: os veredictos do Crucible batem com um rótulo humano?
 | Tokens do juiz | 51.347 | 49.666 |
 | Tempo | 346 s | 436 s |
 
-`crucible compare` entre as rodadas: nenhuma regressão e nenhuma melhora. O consumo de tokens do juiz caiu 3%.
+`observatory compare` entre as rodadas: nenhuma regressão e nenhuma melhora. O consumo de tokens do juiz caiu 3%.
 
 Qual métrica pegou cada tipo (idêntico nas duas rodadas):
 

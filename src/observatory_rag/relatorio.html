@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Molde fixo do relatório do Crucible. Cada execução só troca o bloco de dados abaixo; o visual é editado aqui. -->
+<!-- Molde fixo do relatório do Observatory. Cada execução só troca o bloco de dados abaixo; o visual é editado aqui. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crucible · relatório</title>
+<title>Observatory · relatório</title>
 <style>
   :root {
     --fundo: #f6f7f9; --cartao: #fff; --texto: #1d2330; --suave: #5d6778; --borda: #e2e5ea;
@@ -162,7 +162,7 @@ const avaliados = aprovados + reprovados;
 const tokens = ex.casos.reduce((s, c) => s + c.tokens_juiz, 0);
 const data = new Date(ex.data).toLocaleString("pt-BR");
 
-filhos(raiz, el("h1", "", "Relatório do Crucible"),
+filhos(raiz, el("h1", "", "Relatório do Observatory"),
   el("div", "meta", `${data} · juiz ${ex.modelo_juiz} · ${num(tokens)} tokens · casos ${ex.hash_casos}` + (ex.id_execucao ? ` · execução ${ex.id_execucao}` : "")));
 if (ex.interrompida) filhos(raiz, el("div", "alerta", `Execução interrompida (Ctrl+C): só ${ex.casos.length} casos foram avaliados.`));
 
@@ -174,7 +174,7 @@ filhos(raiz, filhos(el("div", "placar"),
 
 const ordem = { erro_app: 0, erro_juiz: 0, reprovado: 1, aprovado: 2 };
 [...ex.casos].sort((a, b) => ordem[a.estado] - ordem[b.estado]).forEach(c => raiz.appendChild(caso(c)));
-filhos(raiz, el("footer", "", `Gerado pelo Crucible ${ex.versao}. Dados completos no .json de mesmo nome.`));
+filhos(raiz, el("footer", "", `Gerado pelo Observatory ${ex.versao}. Dados completos no .json de mesmo nome.`));
 </script>
 </body>
 </html>

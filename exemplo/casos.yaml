@@ -1,6 +1,6 @@
 # Casos contra o chatbot de referência (exemplo/app.py).
 # Rodar o chatbot: uv run --extra exemplo uvicorn exemplo.app:app --port 8000
-# Avaliar:         uv run crucible run exemplo/casos.yaml
+# Avaliar:         uv run observatory run exemplo/casos.yaml
 
 alvo:
   url: http://127.0.0.1:8000/chat
