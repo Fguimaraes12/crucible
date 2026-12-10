@@ -3,11 +3,11 @@ from types import SimpleNamespace
 import pytest
 from pydantic import BaseModel
 
-from observatory_rag.config import JuizConfig
+from observatory.config import JuizConfig
 import httpx
 import openai
 
-from observatory_rag.juiz import ErroJuiz, ErroJuizFatal, Juiz, extrair_json
+from observatory.juiz import ErroJuiz, ErroJuizFatal, Juiz, extrair_json
 
 
 class Saida(BaseModel):

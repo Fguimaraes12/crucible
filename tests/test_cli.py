@@ -1,7 +1,7 @@
-from observatory_rag import cli
-from observatory_rag.cli import main
-from observatory_rag.juiz import ErroJuizFatal
-from observatory_rag.execucao import Execucao, salvar
+from observatory import cli
+from observatory.cli import main
+from observatory.juiz import ErroJuizFatal
+from observatory.execucao import Execucao, salvar
 
 
 def test_cli_compare(tmp_path, capsys):
